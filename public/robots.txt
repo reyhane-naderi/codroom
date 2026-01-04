@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://coderoom.ir/sitemap.xml
+
+# Disallow admin and private pages
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /admin/
+
+# Allow important pages
+Allow: /
+Allow: /blog
+Allow: /news
+Allow: /domains
+Allow: /store
+Allow: /tutorials
+Allow: /hosting
+Allow: /about
+Allow: /contact
+
