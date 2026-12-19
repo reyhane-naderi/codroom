@@ -1,0 +1,1039 @@
+[
+  {
+    "slug": "how-networks-work",
+    "category": "network-infrastructure",
+    "subcategory": "networking-basics",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "ipv4-and-private-addresses",
+      "dhcp-lease-lifecycle",
+      "dns-resolution"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Cisco — Networking basics",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html"
+      },
+      {
+        "title": "Cisco — CCNA course objectives",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "How computers communicate: your first network",
+        "description": "Understand switches, routers and access points through a small network you can build in a lab.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand switches, routers and access points through a small network you can build in a lab.\n\n## From the fundamentals\n\nA switch forwards Ethernet frames using learned MAC addresses. A router forwards IP packets between networks using routing information. A wireless access point connects Wi-Fi stations to the local network. A consumer home device often combines all three roles, but the roles remain distinct.\n\n## Practical example\n\nConnect two test PCs to a switch and assign 192.168.10.11/24 and 192.168.10.12/24. They should communicate locally if their host firewalls allow it. Add a router at 192.168.10.1 to reach another network; set that address as the PCs' default gateway. Disconnect the router and observe what still works.\n\n## Concept diagram\n\n```text\nPC A ── Switch ── PC B\n          │\n        Router ── Other network\n```\n\n## Optional lab\n\n```bash\nping 192.168.10.12\n```\n\n## Conclusion\n\nTroubleshoot from physical connectivity upward. A working local connection is not proof that routing or Internet access works.\n\n## Further reading\n\n- [Cisco — Networking basics](https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      },
+      "fa": {
+        "title": "رایانه‌ها چگونه ارتباط برقرار می‌کنند؟ اولین شبکه شما",
+        "description": "با یک شبکه کوچک آزمایشگاهی نقش سوئیچ، روتر و اکسس‌پوینت را یاد بگیرید.",
+        "bodyMarkdown": "## مقدمه\n\nبا یک شبکه کوچک آزمایشگاهی نقش سوئیچ، روتر و اکسس‌پوینت را یاد بگیرید.\n\n## از مفاهیم پایه\n\nسوئیچ فریم اترنت را بر اساس آدرس MAC یادگرفته‌شده منتقل می‌کند. روتر بسته IP را با استفاده از اطلاعات مسیریابی بین شبکه‌ها هدایت می‌کند. اکسس‌پوینت دستگاه بی‌سیم را به شبکه محلی متصل می‌کند. مودم‌روتر خانگی اغلب هر سه نقش را در یک دستگاه دارد، اما وظیفه هرکدام متفاوت است.\n\n## مثال کاربردی\n\nدو رایانه آزمایشی را به سوئیچ وصل کنید و آدرس‌های 192.168.10.11/24 و 192.168.10.12/24 را بدهید. اگر فایروال میزبان اجازه دهد، ارتباط محلی برقرار می‌شود. برای رسیدن به شبکه دیگر، روتر با آدرس 192.168.10.1 اضافه کنید و آن را دروازه پیش‌فرض قرار دهید. با قطع روتر بررسی کنید کدام ارتباط هنوز کار می‌کند.\n\n## نمودار مفهومی\n\n```text\nPC A ── Switch ── PC B\n          │\n        Router ── Other network\n```\n\n## تمرین آزمایشگاهی\n\n```bash\nping 192.168.10.12\n```\n\n## نتیجه‌گیری\n\nعیب‌یابی را از اتصال فیزیکی آغاز کنید. سالم بودن ارتباط محلی به معنی سالم بودن مسیریابی یا اینترنت نیست.\n\n## منابع\n\n- [Cisco — Networking basics](https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      }
+    }
+  },
+  {
+    "slug": "ipv4-and-private-addresses",
+    "category": "network-infrastructure",
+    "subcategory": "networking-basics",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "dhcp-lease-lifecycle",
+      "dns-resolution"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Cisco — TCP/IP overview",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13769-5.html"
+      },
+      {
+        "title": "RFC 1918 — Private Internet addressing",
+        "url": "https://www.rfc-editor.org/info/rfc1918/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Public and private IPv4 addresses explained",
+        "description": "Learn the meaning of an IPv4 address, subnet prefix and private address space without memorizing misleading rules.",
+        "bodyMarkdown": "## Introduction\n\nLearn the meaning of an IPv4 address, subnet prefix and private address space without memorizing misleading rules.\n\n## From the fundamentals\n\nIPv4 has 32 bits written as four octets. RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private internets. Not every non-private address is publicly routable: other special-use ranges also exist. A device uses the subnet prefix to determine which destinations are local.\n\n## Practical example\n\nAn office PC at 10.1.5.20/24 sends directly to 10.1.5.30 using a local network. To reach the Internet it normally uses a gateway. NAT may translate a private source address to a provider-assigned address, but NAT is not a substitute for firewall policy.\n\n## Concept diagram\n\n```text\n10.1.5.20 → Gateway / NAT → Internet\n```\n\n## Conclusion\n\nDocument addresses with prefixes, not just IPs. Never infer public reachability from the address string alone.\n\n## Further reading\n\n- [Cisco — TCP/IP overview](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13769-5.html)\n- [RFC 1918 — Private Internet addressing](https://www.rfc-editor.org/info/rfc1918/)"
+      },
+      "fa": {
+        "title": "تفاوت آدرس IPv4 خصوصی و عمومی",
+        "description": "با مفهوم آدرس IPv4، پیشوند و محدوده خصوصی آشنا شوید؛ بدون حفظ کردن قواعد اشتباه.",
+        "bodyMarkdown": "## مقدمه\n\nبا مفهوم آدرس IPv4، پیشوند و محدوده خصوصی آشنا شوید؛ بدون حفظ کردن قواعد اشتباه.\n\n## از مفاهیم پایه\n\nIPv4 شامل ۳۲ بیت است که در چهار اکتت نوشته می‌شود. RFC 1918 سه محدوده 10.0.0.0/8، 172.16.0.0/12 و 192.168.0.0/16 را برای شبکه خصوصی تعیین کرده است. هر آدرسی خارج از این سه محدوده لزوماً عمومی و قابل مسیریابی نیست؛ محدوده‌های ویژه دیگری نیز وجود دارند. دستگاه با پیشوند شبکه مقصدهای محلی را تشخیص می‌دهد.\n\n## مثال کاربردی\n\nرایانه 10.1.5.20/24 برای مقصد 10.1.5.30 از شبکه محلی استفاده می‌کند. برای اینترنت معمولاً به دروازه نیاز دارد. NAT ممکن است آدرس مبدأ خصوصی را به آدرس تخصیص‌یافته از طرف تأمین‌کننده تبدیل کند، اما جایگزین سیاست فایروال نیست.\n\n## نمودار مفهومی\n\n```text\n10.1.5.20 → Gateway / NAT → Internet\n```\n\n## نتیجه‌گیری\n\nآدرس‌ها را همراه پیشوند ثبت کنید. دسترسی عمومی را صرفاً از ظاهر آدرس نتیجه نگیرید.\n\n## منابع\n\n- [Cisco — TCP/IP overview](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13769-5.html)\n- [RFC 1918 — Private Internet addressing](https://www.rfc-editor.org/info/rfc1918/)"
+      }
+    }
+  },
+  {
+    "slug": "subnetting-24-to-28",
+    "category": "network-infrastructure",
+    "subcategory": "ccna-cisco",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "vlans-access-and-trunk",
+      "how-networks-work",
+      "ipv4-and-private-addresses"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Cisco — CCNA course objectives",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html"
+      },
+      {
+        "title": "RFC 4632 — CIDR",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+      },
+      {
+        "title": "RFC 3021 — 31-bit prefixes",
+        "url": "https://www.rfc-editor.org/rfc/rfc3021.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Subnetting made practical: from /24 to /28",
+        "description": "Calculate network, broadcast and usable host addresses with a repeatable IPv4 method.",
+        "bodyMarkdown": "## Introduction\n\nCalculate network, broadcast and usable host addresses with a repeatable IPv4 method.\n\n## From the fundamentals\n\nFor an IPv4 prefix /n, the number of addresses is 2^(32−n). Traditional broadcast subnets from /0 through /30 reserve the network and broadcast addresses; /31 point-to-point links and /32 host routes are special cases. In /28, the last-octet blocks start at multiples of 16.\n\n## Practical example\n\nFind the block containing 192.168.10.70/28. Floor 70/16 to 4, then multiply by 16: network .64, broadcast .79, hosts .65 through .78. Verify that .80 belongs to the next block. Pick an unused host address for the gateway; .65 is a convention, not a requirement.\n\n## Concept diagram\n\n```text\n.64 | .65 ... .70 ... .78 | .79\n net          hosts         broadcast\n```\n\n## Conclusion\n\nFirst calculate the block size, then its start, then its end. Check /31 and /32 separately.\n\n## Further reading\n\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)\n- [RFC 4632 — CIDR](https://www.rfc-editor.org/rfc/rfc4632.html)\n- [RFC 3021 — 31-bit prefixes](https://www.rfc-editor.org/rfc/rfc3021.html)"
+      },
+      "fa": {
+        "title": "ساب‌نتینگ عملی؛ از /24 تا /28",
+        "description": "آدرس شبکه، برادکست و میزبان قابل استفاده را با یک روش تکرارپذیر محاسبه کنید.",
+        "bodyMarkdown": "## مقدمه\n\nآدرس شبکه، برادکست و میزبان قابل استفاده را با یک روش تکرارپذیر محاسبه کنید.\n\n## از مفاهیم پایه\n\nتعداد آدرس‌های پیشوند IPv4 با طول n برابر ۲ به توان (۳۲ منهای n) است. در ساب‌نت‌های معمولی تا /30 آدرس شبکه و برادکست رزرو می‌شوند؛ لینک نقطه‌به‌نقطه /31 و مسیر میزبان /32 استثنا هستند. در /28 بلوک‌های اکتت آخر از مضرب‌های ۱۶ شروع می‌شوند.\n\n## مثال کاربردی\n\nبلوک 192.168.10.70/28 را پیدا کنید. تقسیم صحیح ۷۰ بر ۱۶ برابر ۴ است؛ ضرب در ۱۶ برابر ۶۴. شبکه .64، برادکست .79 و میزبان‌ها از .65 تا .78 هستند. آدرس .80 در بلوک بعدی است. برای دروازه یک آدرس آزاد انتخاب کنید؛ .65 صرفاً یک قرارداد رایج است.\n\n## نمودار مفهومی\n\n```text\n.64 | .65 ... .70 ... .78 | .79\n net          hosts         broadcast\n```\n\n## نتیجه‌گیری\n\nابتدا اندازه بلوک، سپس ابتدا و انتهای آن را محاسبه کنید. /31 و /32 را جداگانه بررسی کنید.\n\n## منابع\n\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)\n- [RFC 4632 — CIDR](https://www.rfc-editor.org/rfc/rfc4632.html)\n- [RFC 3021 — 31-bit prefixes](https://www.rfc-editor.org/rfc/rfc3021.html)"
+      }
+    }
+  },
+  {
+    "slug": "vlans-access-and-trunk",
+    "category": "network-infrastructure",
+    "subcategory": "ccna-cisco",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "subnetting-24-to-28",
+      "how-networks-work",
+      "ipv4-and-private-addresses"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Cisco — Routing between VLANs",
+        "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html"
+      },
+      {
+        "title": "Cisco — CCNA course objectives",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "VLANs: access ports, trunks and routing",
+        "description": "Separate departments in a switch while learning where VLAN tags and inter-VLAN routing matter.",
+        "bodyMarkdown": "## Introduction\n\nSeparate departments in a switch while learning where VLAN tags and inter-VLAN routing matter.\n\n## From the fundamentals\n\nA VLAN defines a logical Layer 2 broadcast domain. An access port typically carries traffic for one VLAN, untagged on the endpoint link. An IEEE 802.1Q trunk transports multiple VLANs between compatible network devices. Inter-VLAN communication needs a Layer 3 routing device and an appropriate security policy.\n\n## Practical example\n\nAssign test PCs to VLAN 10 and VLAN 20, and use 192.168.10.0/24 and 192.168.20.0/24. Verify same-VLAN connectivity between switches via a trunk. Add gateways and test only the authorized traffic between groups. Check the allowed VLANs and native VLAN settings on both trunk ends.\n\n## Concept diagram\n\n```text\nPC VLAN10 ── Switch ═ trunk ═ Switch ── PC VLAN10\n                 │\n              L3 gateway ── VLAN20\n```\n\n## Conclusion\n\nVLAN is segmentation, not authentication. Use routing policies and secure switch configuration to enforce separation.\n\n## Further reading\n\n- [Cisco — Routing between VLANs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      },
+      "fa": {
+        "title": "VLAN؛ پورت Access، پورت Trunk و مسیریابی",
+        "description": "جداسازی منطقی بخش‌ها روی سوئیچ و نقش تگ VLAN و مسیریابی بین VLANها را یاد بگیرید.",
+        "bodyMarkdown": "## مقدمه\n\nجداسازی منطقی بخش‌ها روی سوئیچ و نقش تگ VLAN و مسیریابی بین VLANها را یاد بگیرید.\n\n## از مفاهیم پایه\n\nVLAN یک دامنه برادکست منطقی در لایه دوم است. پورت Access معمولاً ترافیک یک VLAN را بدون تگ روی اتصال دستگاه نهایی حمل می‌کند. ترانک 802.1Q چند VLAN را میان دستگاه‌های سازگار منتقل می‌کند. ارتباط بین VLANها به دستگاه مسیریابی لایه سوم و سیاست امنیتی مناسب نیاز دارد.\n\n## مثال کاربردی\n\nرایانه‌های آزمایشی را در VLAN 10 و VLAN 20 با شبکه‌های 192.168.10.0/24 و 192.168.20.0/24 قرار دهید. ارتباط یک VLAN از طریق ترانک را بررسی کنید. دروازه‌ها را اضافه کنید و فقط ترافیک مجاز بین گروه‌ها را آزمایش کنید. تنظیم VLAN مجاز و Native VLAN را در هر دو سمت بررسی کنید.\n\n## نمودار مفهومی\n\n```text\nPC VLAN10 ── Switch ═ trunk ═ Switch ── PC VLAN10\n                 │\n              L3 gateway ── VLAN20\n```\n\n## نتیجه‌گیری\n\nVLAN جداسازی است، نه احراز هویت. برای اجرای جداسازی از سیاست مسیریابی و پیکربندی امن سوئیچ استفاده کنید.\n\n## منابع\n\n- [Cisco — Routing between VLANs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      }
+    }
+  },
+  {
+    "slug": "dhcp-lease-lifecycle",
+    "category": "network-infrastructure",
+    "subcategory": "networking-basics",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "dns-resolution"
+    ],
+    "sourceLinks": [
+      {
+        "title": "RFC 2131 — DHCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "DHCP: how computers receive IP addresses",
+        "description": "Understand IPv4 DHCP leases, address pools, gateway options and the four-step discovery process.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand IPv4 DHCP leases, address pools, gateway options and the four-step discovery process.\n\n## From the fundamentals\n\nDHCP gives clients network configuration for a limited lease. Initial allocation commonly follows Discover, Offer, Request and ACK. The server may also send subnet mask, router and DNS options. A DHCP relay can carry requests across routed network boundaries to an authorized server.\n\n## Practical example\n\nFor 192.168.40.0/24, reserve gateway .1 and network services separately; configure a test pool .100–.199. Verify that a laptop leases an address, learns the intended gateway and can resolve a known domain. A lease does not prove that the configured gateway is reachable.\n\n## Concept diagram\n\n```text\nClient            Server\n Discover ────────>\n          <──── Offer\n Request ─────────>\n          <──── ACK\n```\n\n## Conclusion\n\nTrack pool utilization and avoid overlapping allocations. Investigate unauthorized DHCP servers in a managed network.\n\n## Further reading\n\n- [RFC 2131 — DHCP](https://www.rfc-editor.org/rfc/rfc2131.html)"
+      },
+      "fa": {
+        "title": "DHCP چگونه به رایانه‌ها آدرس IP می‌دهد؟",
+        "description": "Lease، محدوده تخصیص، گزینه دروازه و فرایند چهارمرحله‌ای DHCPv4 را بفهمید.",
+        "bodyMarkdown": "## مقدمه\n\nLease، محدوده تخصیص، گزینه دروازه و فرایند چهارمرحله‌ای DHCPv4 را بفهمید.\n\n## از مفاهیم پایه\n\nDHCP پیکربندی شبکه را برای مدت محدود به کلاینت می‌دهد. تخصیص اولیه معمولاً با Discover، Offer، Request و ACK انجام می‌شود. سرور می‌تواند گزینه ماسک، روتر و DNS را نیز ارسال کند. DHCP Relay درخواست را از مرز مسیریابی به سرور مجاز منتقل می‌کند.\n\n## مثال کاربردی\n\nبرای 192.168.40.0/24 دروازه .1 و سرویس‌ها را جدا قرار دهید و محدوده آزمایشی .100 تا .199 را تعریف کنید. بررسی کنید لپ‌تاپ آدرس اجاره‌ای، دروازه صحیح و امکان حل نام دامنه را دریافت می‌کند. دریافت Lease دسترسی به دروازه را ثابت نمی‌کند.\n\n## نمودار مفهومی\n\n```text\nClient            Server\n Discover ────────>\n          <──── Offer\n Request ─────────>\n          <──── ACK\n```\n\n## نتیجه‌گیری\n\nمصرف محدوده را پایش کنید و تخصیص هم‌پوشان نداشته باشید. سرور DHCP غیرمجاز را در شبکه مدیریت‌شده بررسی کنید.\n\n## منابع\n\n- [RFC 2131 — DHCP](https://www.rfc-editor.org/rfc/rfc2131.html)"
+      }
+    }
+  },
+  {
+    "slug": "dns-resolution",
+    "category": "network-infrastructure",
+    "subcategory": "networking-basics",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "dhcp-lease-lifecycle"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Cloudflare University — DNS concepts",
+        "url": "https://learn.cloudflare.com/courses/explore-cloudflare-dns"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "DNS explained: from name to answer",
+        "description": "Follow a DNS lookup and learn what A, AAAA, MX and cache TTL actually do.",
+        "bodyMarkdown": "## Introduction\n\nFollow a DNS lookup and learn what A, AAAA, MX and cache TTL actually do.\n\n## From the fundamentals\n\nDNS is a distributed naming system. A recursive resolver can answer from cache or query authoritative sources. An A record relates a name to an IPv4 address, AAAA to IPv6, and MX identifies mail exchangers. TTL limits how long cached data can normally be reused.\n\n## Practical example\n\nRun dig against example.com and compare the record types in the output. If a browser cannot open a domain but a network path is healthy, check whether the intended resolver returns an answer before changing router settings. Different answers can be intentional, for example with regional services.\n\n## Concept diagram\n\n```text\nClient → Recursive resolver → DNS hierarchy\n             ↑ cache          ↓ authoritative answer\n```\n\n## Optional lab\n\n```bash\ndig example.com A\ndig example.com AAAA\ndig example.com MX\n```\n\n## Conclusion\n\nSeparate name-resolution failure from application failure. A successful DNS answer does not guarantee that the server accepts connections.\n\n## Further reading\n\n- [Cloudflare University — DNS concepts](https://learn.cloudflare.com/courses/explore-cloudflare-dns)"
+      },
+      "fa": {
+        "title": "DNS؛ از نام دامنه تا پاسخ",
+        "description": "مسیر جست‌وجوی DNS را دنبال کنید و نقش A، AAAA، MX و TTL را بشناسید.",
+        "bodyMarkdown": "## مقدمه\n\nمسیر جست‌وجوی DNS را دنبال کنید و نقش A، AAAA، MX و TTL را بشناسید.\n\n## از مفاهیم پایه\n\nDNS یک سامانه توزیع‌شده نام‌گذاری است. Resolver بازگشتی می‌تواند از کش یا با پرسش از منابع معتبر پاسخ دهد. رکورد A به IPv4، رکورد AAAA به IPv6 مربوط است و MX سرورهای دریافت ایمیل را مشخص می‌کند. TTL زمان معمول استفاده مجدد از داده کش‌شده را محدود می‌کند.\n\n## مثال کاربردی\n\nدستور dig را روی example.com اجرا کنید و نوع رکوردها را مقایسه کنید. اگر مرورگر دامنه‌ای را باز نمی‌کند ولی مسیر شبکه سالم است، پیش از تغییر تنظیم روتر پاسخ Resolver موردنظر را بررسی کنید. پاسخ‌های متفاوت ممکن است عمدی باشند؛ مثلاً در سرویس‌های منطقه‌ای.\n\n## نمودار مفهومی\n\n```text\nClient → Recursive resolver → DNS hierarchy\n             ↑ cache          ↓ authoritative answer\n```\n\n## تمرین آزمایشگاهی\n\n```bash\ndig example.com A\ndig example.com AAAA\ndig example.com MX\n```\n\n## نتیجه‌گیری\n\nاختلال حل نام را از اختلال برنامه جدا کنید. پاسخ موفق DNS پذیرش اتصال توسط سرور را تضمین نمی‌کند.\n\n## منابع\n\n- [Cloudflare University — DNS concepts](https://learn.cloudflare.com/courses/explore-cloudflare-dns)"
+      }
+    }
+  },
+  {
+    "slug": "routeros-firewall-logic",
+    "category": "network-infrastructure",
+    "subcategory": "mikrotik",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "subnetting-24-to-28"
+    ],
+    "sourceLinks": [
+      {
+        "title": "MikroTik — RouterOS firewall filter",
+        "url": "https://help.mikrotik.com/docs/spaces/ROS/pages/48660574/Filter"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "MikroTik firewall: understand input and forward chains",
+        "description": "Learn to distinguish traffic addressed to a RouterOS device from traffic passing through it.",
+        "bodyMarkdown": "## Introduction\n\nLearn to distinguish traffic addressed to a RouterOS device from traffic passing through it.\n\n## From the fundamentals\n\nInput rules apply to packets destined for the router itself. Forward rules apply to routed traffic passing through it. Output handles traffic originated by the router. Rule order matters because a terminating action can stop further evaluation. Stateful rules can use connection state to simplify policy.\n\n## Practical example\n\nIn a lab, read the filter rules and counters, then ping the router from a permitted management host. Observe which input rules count packets. Next ping another routed test subnet and observe forward counters. Do not change production rules without a backup, console access and rollback plan.\n\n## Concept diagram\n\n```text\nLAN → [INPUT → router]\nLAN → [FORWARD → routed subnet]\nRouter → [OUTPUT → network]\n```\n\n## Optional lab\n\n```text\n/ip firewall filter print stats\n```\n\n## Conclusion\n\nDefine a clear source, destination and purpose for each exception. Verify observed counters before and after authorized changes.\n\n## Further reading\n\n- [MikroTik — RouterOS firewall filter](https://help.mikrotik.com/docs/spaces/ROS/pages/48660574/Filter)"
+      },
+      "fa": {
+        "title": "فایروال میکروتیک؛ تفاوت زنجیره Input و Forward",
+        "description": "ترافیک مقصد خود RouterOS را از ترافیک عبوری تشخیص دهید.",
+        "bodyMarkdown": "## مقدمه\n\nترافیک مقصد خود RouterOS را از ترافیک عبوری تشخیص دهید.\n\n## از مفاهیم پایه\n\nقواعد Input برای بسته‌های مقصد خود روتر هستند. Forward مربوط به ترافیک مسیریابی‌شده عبوری است. Output ترافیک تولیدشده توسط روتر را مدیریت می‌کند. ترتیب قواعد مهم است زیرا عملی که پردازش را خاتمه دهد، مانع ارزیابی قواعد بعدی می‌شود. قواعد Stateful از وضعیت اتصال استفاده می‌کنند.\n\n## مثال کاربردی\n\nدر آزمایشگاه قواعد و شمارنده‌های فیلتر را بخوانید؛ سپس از میزبان مدیریتی مجاز روتر را Ping کنید و شمارنده Input را ببینید. بعد به شبکه آزمایشی مسیریابی‌شده Ping بزنید و Forward را بررسی کنید. بدون پشتیبان، دسترسی کنسول و برنامه بازگشت قواعد تولید را تغییر ندهید.\n\n## نمودار مفهومی\n\n```text\nLAN → [INPUT → router]\nLAN → [FORWARD → routed subnet]\nRouter → [OUTPUT → network]\n```\n\n## تمرین آزمایشگاهی\n\n```text\n/ip firewall filter print stats\n```\n\n## نتیجه‌گیری\n\nبرای هر استثنا مبدأ، مقصد و هدف را مشخص کنید. پیش و پس از تغییر مجاز شمارنده‌ها را بررسی کنید.\n\n## منابع\n\n- [MikroTik — RouterOS firewall filter](https://help.mikrotik.com/docs/spaces/ROS/pages/48660574/Filter)"
+      }
+    }
+  },
+  {
+    "slug": "virtual-machines-and-containers",
+    "category": "network-infrastructure",
+    "subcategory": "virtualization",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "subnetting-24-to-28"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Ubuntu — Test on QEMU",
+        "url": "https://documentation.ubuntu.com/core/how-to-guides/manage-ubuntu-core/test-on-qemu/"
+      },
+      {
+        "title": "Docker — Get started with containers",
+        "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Virtual machines versus containers: choosing a lab platform",
+        "description": "Compare isolation, guest operating systems and everyday laboratory use cases.",
+        "bodyMarkdown": "## Introduction\n\nCompare isolation, guest operating systems and everyday laboratory use cases.\n\n## From the fundamentals\n\nA virtual machine runs a guest operating system on virtualized hardware. A container packages a process and its dependencies while usually sharing the host's Linux kernel. Both can isolate workloads but their boundaries, resource overhead and operational tools differ.\n\n## Practical example\n\nUse separate lab VMs when students must configure independent operating systems and routes; use containers for repeatable application experiments. Measure actual memory and disk usage on your host before deciding. Preserve data independently of container lifecycle.\n\n## Concept diagram\n\n```text\nVM: app → guest OS → hypervisor\nContainer: app → runtime → host kernel\n```\n\n## Conclusion\n\nChoose the isolation boundary and management workflow needed by the workload instead of assuming one model replaces the other.\n\n## Further reading\n\n- [Ubuntu — Test on QEMU](https://documentation.ubuntu.com/core/how-to-guides/manage-ubuntu-core/test-on-qemu/)\n- [Docker — Get started with containers](https://docs.docker.com/learn/paths/get-started-with-docker-containers/)"
+      },
+      "fa": {
+        "title": "ماشین مجازی یا کانتینر؛ انتخاب محیط آزمایشگاه",
+        "description": "ایزوله‌سازی، سیستم‌عامل مهمان و کاربرد روزمره آزمایشگاه را مقایسه کنید.",
+        "bodyMarkdown": "## مقدمه\n\nایزوله‌سازی، سیستم‌عامل مهمان و کاربرد روزمره آزمایشگاه را مقایسه کنید.\n\n## از مفاهیم پایه\n\nماشین مجازی سیستم‌عامل مهمان را روی سخت‌افزار مجازی اجرا می‌کند. کانتینر فرایند و وابستگی‌هایش را بسته‌بندی می‌کند و معمولاً از کرنل لینوکس میزبان استفاده می‌کند. هر دو بار کاری را جدا می‌کنند اما مرزهای ایزوله‌سازی، سربار و ابزارهای عملیاتی متفاوت دارند.\n\n## مثال کاربردی\n\nبرای تمرین تنظیم سیستم‌عامل و مسیر مستقل از VM جداگانه استفاده کنید؛ برای آزمایش تکرارپذیر برنامه، کانتینر مناسب است. پیش از انتخاب مصرف واقعی حافظه و دیسک را اندازه بگیرید. داده را مستقل از چرخه عمر کانتینر نگه دارید.\n\n## نمودار مفهومی\n\n```text\nVM: app → guest OS → hypervisor\nContainer: app → runtime → host kernel\n```\n\n## نتیجه‌گیری\n\nبر اساس مرز ایزوله‌سازی و فرایند مدیریتی موردنیاز انتخاب کنید؛ یکی را جایگزین همیشگی دیگری فرض نکنید.\n\n## منابع\n\n- [Ubuntu — Test on QEMU](https://documentation.ubuntu.com/core/how-to-guides/manage-ubuntu-core/test-on-qemu/)\n- [Docker — Get started with containers](https://docs.docker.com/learn/paths/get-started-with-docker-containers/)"
+      }
+    }
+  },
+  {
+    "slug": "cloud-service-models",
+    "category": "network-infrastructure",
+    "subcategory": "cloud-computing",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "subnetting-24-to-28"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Microsoft Learn — Managed services",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/managed-services"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Cloud IaaS and PaaS: who maintains what?",
+        "description": "Compare infrastructure and managed platform responsibilities before deploying a web application.",
+        "bodyMarkdown": "## Introduction\n\nCompare infrastructure and managed platform responsibilities before deploying a web application.\n\n## From the fundamentals\n\nWith infrastructure as a service, the provider operates the physical infrastructure but customers typically manage the guest operating system and application. A managed platform abstracts more system administration. Exact boundaries depend on the service contract. Customers still manage their data, identity permissions and application behavior.\n\n## Practical example\n\nA WordPress administrator can install Linux, database and PHP on a VM, or evaluate a managed application platform. Compare update policy, backups, data location, recovery and outbound bandwidth costs. Use a staging deployment rather than transferring production immediately.\n\n## Concept diagram\n\n```text\nIaaS: Infrastructure | OS + App\nPaaS: Infrastructure + Platform | App\n       provider                   customer\n```\n\n## Conclusion\n\nManaged does not mean responsibility-free. Document ownership of updates, security, availability and recovery.\n\n## Further reading\n\n- [Microsoft Learn — Managed services](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/managed-services)"
+      },
+      "fa": {
+        "title": "IaaS و PaaS در ابر؛ نگهداری بر عهده کیست؟",
+        "description": "پیش از استقرار برنامه وب مسئولیت زیرساخت و پلتفرم مدیریت‌شده را مقایسه کنید.",
+        "bodyMarkdown": "## مقدمه\n\nپیش از استقرار برنامه وب مسئولیت زیرساخت و پلتفرم مدیریت‌شده را مقایسه کنید.\n\n## از مفاهیم پایه\n\nدر IaaS، ارائه‌دهنده زیرساخت فیزیکی را اداره می‌کند اما مشتری معمولاً سیستم‌عامل مهمان و برنامه را مدیریت می‌کند. پلتفرم مدیریت‌شده بخش بیشتری از امور سیستم را حذف می‌کند. مرز دقیق به قرارداد سرویس وابسته است. مسئولیت داده، مجوز هویت و رفتار برنامه همچنان با مشتری است.\n\n## مثال کاربردی\n\nمدیر وردپرس می‌تواند لینوکس، پایگاه‌داده و PHP را روی VM نصب کند یا پلتفرم مدیریت‌شده را بررسی کند. سیاست به‌روزرسانی، بکاپ، محل داده، بازیابی و هزینه پهنای باند خروجی را مقایسه کنید. ابتدا محیط آزمایشی بسازید و تولید را فوراً منتقل نکنید.\n\n## نمودار مفهومی\n\n```text\nIaaS: Infrastructure | OS + App\nPaaS: Infrastructure + Platform | App\n       provider                   customer\n```\n\n## نتیجه‌گیری\n\nمدیریت‌شده به معنی بدون مسئولیت نیست. مالکیت به‌روزرسانی، امنیت، دسترس‌پذیری و بازیابی را ثبت کنید.\n\n## منابع\n\n- [Microsoft Learn — Managed services](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/managed-services)"
+      }
+    }
+  },
+  {
+    "slug": "storage-capacity-and-backup",
+    "category": "network-infrastructure",
+    "subcategory": "storage",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "subnetting-24-to-28"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Microsoft Learn — Storage redundancy",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "title": "Microsoft Learn — Software-defined storage design considerations",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/mt243829%28v%3Dws.11%29"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Storage capacity, redundancy and backup are different",
+        "description": "Estimate usable storage without confusing raw capacity, redundancy and recoverable backups.",
+        "bodyMarkdown": "## Introduction\n\nEstimate usable storage without confusing raw capacity, redundancy and recoverable backups.\n\n## From the fundamentals\n\nRaw capacity is the sum of disk capacities. Mirroring keeps copies to tolerate certain drive failures, but that duplicated capacity cannot hold extra independent data. Parity layouts use space for recovery information. Actual usable capacity is lower after filesystem and controller overhead, and decimal TB differs from binary TiB.\n\n## Practical example\n\nTwo equally sized 4 TB drives mirrored have approximately 4 TB nominal usable capacity, before overhead. The same array can still lose information through accidental deletion, ransomware or disasters. Create independent backups and verify a recovery of a representative file.\n\n## Concept diagram\n\n```text\nData ── mirror ── Disk A\n     └─────────── Disk B\n     └── independent backup\n```\n\n## Conclusion\n\nPlan around recoverability, not raw disk count. Test restoration and separately monitor redundancy health.\n\n## Further reading\n\n- [Microsoft Learn — Storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)\n- [Microsoft Learn — Software-defined storage design considerations](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/mt243829%28v%3Dws.11%29)"
+      },
+      "fa": {
+        "title": "ظرفیت ذخیره‌سازی، افزونگی و پشتیبان‌گیری متفاوت‌اند",
+        "description": "ظرفیت قابل استفاده را بدون اشتباه گرفتن ظرفیت خام، افزونگی و پشتیبان قابل بازیابی برآورد کنید.",
+        "bodyMarkdown": "## مقدمه\n\nظرفیت قابل استفاده را بدون اشتباه گرفتن ظرفیت خام، افزونگی و پشتیبان قابل بازیابی برآورد کنید.\n\n## از مفاهیم پایه\n\nظرفیت خام جمع ظرفیت دیسک‌هاست. Mirror چند نسخه برای تحمل بعضی خرابی‌های دیسک نگه می‌دارد اما ظرفیت تکراری داده مستقل ذخیره نمی‌کند. چیدمان Parity فضا را برای اطلاعات بازیابی استفاده می‌کند. ظرفیت قابل استفاده پس از سربار فایل‌سیستم و کنترلر کمتر می‌شود؛ TB ده‌دهی نیز با TiB دودویی متفاوت است.\n\n## مثال کاربردی\n\nدو دیسک ۴ ترابایتی هم‌اندازه در Mirror حدود ۴ ترابایت ظرفیت اسمی قبل از سربار دارند. همان آرایه ممکن است بر اثر حذف تصادفی، باج‌افزار یا حادثه داده از دست بدهد. پشتیبان مستقل بسازید و بازیابی یک فایل نمونه را بررسی کنید.\n\n## نمودار مفهومی\n\n```text\nData ── mirror ── Disk A\n     └─────────── Disk B\n     └── independent backup\n```\n\n## نتیجه‌گیری\n\nبرنامه را بر اساس قابلیت بازیابی تنظیم کنید، نه صرفاً تعداد دیسک. بازگردانی را آزمایش و سلامت افزونگی را جداگانه پایش کنید.\n\n## منابع\n\n- [Microsoft Learn — Storage redundancy](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)\n- [Microsoft Learn — Software-defined storage design considerations](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/mt243829%28v%3Dws.11%29)"
+      }
+    }
+  },
+  {
+    "slug": "sip-and-voip",
+    "category": "network-infrastructure",
+    "subcategory": "voip",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "how-networks-work",
+      "ipv4-and-private-addresses",
+      "subnetting-24-to-28"
+    ],
+    "sourceLinks": [
+      {
+        "title": "RFC 3261 — SIP",
+        "url": "https://www.rfc-editor.org/info/rfc3261/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "VoIP basics: SIP signaling and voice media",
+        "description": "Distinguish call setup from audio traffic to diagnose common voice problems.",
+        "bodyMarkdown": "## Introduction\n\nDistinguish call setup from audio traffic to diagnose common voice problems.\n\n## From the fundamentals\n\nSIP is a signaling protocol for creating, changing and ending multimedia sessions. The audio itself is often transported using RTP. Signaling and media can take different network paths. A valid registration or a ringing phone does not establish that the media path works.\n\n## Practical example\n\nIn a local authorized PBX lab, register two extensions and place a call. If the second extension rings but sound is one-way, examine the negotiated media endpoints and network policy on both sides. Do not open unrestricted inbound ports to fix an unexplained audio issue.\n\n## Concept diagram\n\n```text\nPhone A ── SIP ── PBX ── SIP ── Phone B\nPhone A ══ Negotiated media path ══ Phone B\n```\n\n## Conclusion\n\nTroubleshoot signaling and audio separately, and account for NAT, encryption and firewall traversal in the deployed system.\n\n## Further reading\n\n- [RFC 3261 — SIP](https://www.rfc-editor.org/info/rfc3261/)"
+      },
+      "fa": {
+        "title": "پایه‌های VoIP؛ سیگنالینگ SIP و رسانه صوتی",
+        "description": "برقراری تماس را از ترافیک صوتی جدا کنید تا مشکلات رایج تماس را عیب‌یابی کنید.",
+        "bodyMarkdown": "## مقدمه\n\nبرقراری تماس را از ترافیک صوتی جدا کنید تا مشکلات رایج تماس را عیب‌یابی کنید.\n\n## از مفاهیم پایه\n\nSIP پروتکل سیگنالینگ برای ایجاد، تغییر و خاتمه نشست‌های چندرسانه‌ای است. صدای تماس اغلب با RTP منتقل می‌شود. مسیر شبکه سیگنالینگ و رسانه می‌تواند متفاوت باشد. ثبت صحیح یا زنگ خوردن تلفن به معنی سالم بودن مسیر صوت نیست.\n\n## مثال کاربردی\n\nدر آزمایشگاه PBX مجاز، دو داخلی ثبت کنید و تماس برقرار کنید. اگر داخلی دوم زنگ می‌خورد اما صدا یک‌طرفه است، مقصدهای رسانه مذاکره‌شده و سیاست شبکه دو سمت را بررسی کنید. برای رفع مشکل توضیح‌داده‌نشده صوت، پورت ورودی نامحدود باز نکنید.\n\n## نمودار مفهومی\n\n```text\nPhone A ── SIP ── PBX ── SIP ── Phone B\nPhone A ══ Negotiated media path ══ Phone B\n```\n\n## نتیجه‌گیری\n\nسیگنالینگ و صدا را جدا عیب‌یابی کنید و NAT، رمزنگاری و عبور از فایروال را در سامانه نصب‌شده در نظر بگیرید.\n\n## منابع\n\n- [RFC 3261 — SIP](https://www.rfc-editor.org/info/rfc3261/)"
+      }
+    }
+  },
+  {
+    "slug": "defensive-security-framework",
+    "category": "cybersecurity",
+    "subcategory": "information-security",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "phishing-and-mfa",
+      "network-segmentation-policy",
+      "secure-web-access-control"
+    ],
+    "sourceLinks": [
+      {
+        "title": "NIST — Cybersecurity Framework 2.0",
+        "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "From tools to outcomes: NIST CSF 2.0",
+        "description": "Organize a small organization's security work around outcomes, responsibilities and measurable recovery.",
+        "bodyMarkdown": "## Introduction\n\nOrganize a small organization's security work around outcomes, responsibilities and measurable recovery.\n\n## From the fundamentals\n\nNIST CSF 2.0 describes cybersecurity outcomes under six functions: Govern, Identify, Protect, Detect, Respond and Recover. The framework is not a checklist that proves security; it helps communicate priorities and compare current and target outcomes in the context of risk.\n\n## Practical example\n\nFor a small training website, identify the systems holding subscriber information, assign backup and incident responsibilities, restrict administrative access, configure alerts, write a response plan and restore a test backup. Record evidence and owners of each action rather than marking an untested task as complete.\n\n## Concept diagram\n\n```text\n              Govern\nIdentify → Protect → Detect → Respond → Recover\n              ↑ lessons learned ←────────────┘\n```\n\n## Conclusion\n\nStart with business risk and verify outcomes regularly. Update the profile as systems and risks change.\n\n## Further reading\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)"
+      },
+      "fa": {
+        "title": "از ابزار تا نتیجه؛ چارچوب امنیت سایبری NIST CSF 2.0",
+        "description": "فعالیت امنیتی سازمان کوچک را بر پایه نتیجه، مسئولیت و بازیابی قابل اندازه‌گیری سازمان‌دهی کنید.",
+        "bodyMarkdown": "## مقدمه\n\nفعالیت امنیتی سازمان کوچک را بر پایه نتیجه، مسئولیت و بازیابی قابل اندازه‌گیری سازمان‌دهی کنید.\n\n## از مفاهیم پایه\n\nNIST CSF 2.0 نتایج امنیت سایبری را تحت شش کارکرد Govern، Identify، Protect، Detect، Respond و Recover توصیف می‌کند. این چارچوب چک‌لیستی برای اثبات امنیت نیست؛ برای انتقال اولویت‌ها و مقایسه وضعیت جاری و هدف در بستر ریسک کمک می‌کند.\n\n## مثال کاربردی\n\nبرای سایت آموزشی کوچک، سامانه‌های حاوی اطلاعات مشترکان را شناسایی کنید، مسئول پشتیبان و رخداد را تعیین کنید، دسترسی مدیریتی را محدود کنید، هشدار تنظیم کنید، برنامه پاسخ بنویسید و بکاپ آزمایشی را بازگردانید. شواهد و مسئول هر کار را ثبت کنید و کار آزمایش‌نشده را کامل علامت نزنید.\n\n## نمودار مفهومی\n\n```text\n              Govern\nIdentify → Protect → Detect → Respond → Recover\n              ↑ lessons learned ←────────────┘\n```\n\n## نتیجه‌گیری\n\nاز ریسک کسب‌وکار آغاز کنید و نتایج را دوره‌ای بررسی کنید. با تغییر سامانه‌ها و ریسک‌ها پروفایل را به‌روز کنید.\n\n## منابع\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)"
+      }
+    }
+  },
+  {
+    "slug": "network-segmentation-policy",
+    "category": "cybersecurity",
+    "subcategory": "network-security",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "defensive-security-framework",
+      "phishing-and-mfa",
+      "secure-web-access-control"
+    ],
+    "sourceLinks": [
+      {
+        "title": "OWASP — Proactive controls",
+        "url": "https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/"
+      },
+      {
+        "title": "Cisco — Networking basics",
+        "url": "https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Network segmentation that enforces least privilege",
+        "description": "Design a simple policy separating user devices, management systems and shared services.",
+        "bodyMarkdown": "## Introduction\n\nDesign a simple policy separating user devices, management systems and shared services.\n\n## From the fundamentals\n\nSegmentation reduces unnecessary connectivity between groups. A VLAN can establish a boundary for frames, while routers and firewalls enforce rules for inter-segment IP traffic. Least privilege requires specific permitted paths and a defensible default behavior for everything else.\n\n## Practical example\n\nDraw three lab segments: users, public test application and device management. Permit users to reach the application on HTTPS while withholding access to the management segment. Grant management access only to authorized administrator stations. Validate both expected successes and expected failures.\n\n## Concept diagram\n\n```text\nUsers ── allow HTTPS ── App\nUsers ── deny ── Management\nAdmin ── allow approved ── Management\n```\n\n## Conclusion\n\nTranslate the access matrix into test cases and retain logs of exceptions, approved owners and expiry dates.\n\n## Further reading\n\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)\n- [Cisco — Networking basics](https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html)"
+      },
+      "fa": {
+        "title": "جداسازی شبکه با اصل حداقل دسترسی",
+        "description": "سیاست ساده‌ای برای جداسازی کاربران، سامانه‌های مدیریتی و سرویس مشترک طراحی کنید.",
+        "bodyMarkdown": "## مقدمه\n\nسیاست ساده‌ای برای جداسازی کاربران، سامانه‌های مدیریتی و سرویس مشترک طراحی کنید.\n\n## از مفاهیم پایه\n\nجداسازی ارتباط غیرضروری گروه‌ها را کاهش می‌دهد. VLAN مرزی برای فریم‌ها ایجاد می‌کند؛ روتر و فایروال قواعد ترافیک IP بین بخش‌ها را اعمال می‌کنند. حداقل دسترسی نیازمند مسیرهای مجاز مشخص و رفتار پیش‌فرض قابل دفاع برای باقی ترافیک است.\n\n## مثال کاربردی\n\nسه بخش آزمایشی کاربران، برنامه آزمایشی عمومی و مدیریت تجهیزات رسم کنید. به کاربران دسترسی HTTPS به برنامه بدهید اما مدیریت تجهیزات را در اختیارشان نگذارید. دسترسی مدیریت فقط برای ایستگاه مدیر مجاز باشد. هم موفقیت‌های مورد انتظار و هم عدم دسترسی مورد انتظار را بررسی کنید.\n\n## نمودار مفهومی\n\n```text\nUsers ── allow HTTPS ── App\nUsers ── deny ── Management\nAdmin ── allow approved ── Management\n```\n\n## نتیجه‌گیری\n\nماتریس دسترسی را به موارد آزمایشی تبدیل و تاریخ انقضا، مسئول تأییدشده و گزارش استثناها را نگه دارید.\n\n## منابع\n\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)\n- [Cisco — Networking basics](https://www.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html)"
+      }
+    }
+  },
+  {
+    "slug": "phishing-and-mfa",
+    "category": "cybersecurity",
+    "subcategory": "information-security",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "defensive-security-framework",
+      "network-segmentation-policy",
+      "secure-web-access-control"
+    ],
+    "sourceLinks": [
+      {
+        "title": "CISA — Counter-phishing recommendations",
+        "url": "https://www.cisa.gov/sites/default/files/publications/Capacity_Enhancement_Guide-Counter-Phishing-Recommendations_for_Non-Federal_Organizations_0.pdf"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Phishing defense and multi-factor authentication",
+        "description": "Create a safer account routine without trusting apparent senders or unexpected login prompts.",
+        "bodyMarkdown": "## Introduction\n\nCreate a safer account routine without trusting apparent senders or unexpected login prompts.\n\n## From the fundamentals\n\nPhishing seeks to trick people into unsafe actions such as handing over credentials or approving unauthorized authentication. MFA adds another authentication factor; phishing-resistant mechanisms such as correctly configured security keys reduce some attacks. MFA does not make suspicious prompts safe.\n\n## Practical example\n\nIf a message claims a remote-access account will expire, do not click its sign-in link. Open the approved portal independently or contact the known IT channel. Report the message through the organization's process and deny unrequested authentication prompts. Save evidence without forwarding suspicious attachments casually.\n\n## Concept diagram\n\n```text\nUnexpected request → Pause → Independent verification\n                        └→ Report\n```\n\n## Conclusion\n\nUse unique passwords, MFA and a reporting procedure. Treat trusted channels and human verification as part of the defense.\n\n## Further reading\n\n- [CISA — Counter-phishing recommendations](https://www.cisa.gov/sites/default/files/publications/Capacity_Enhancement_Guide-Counter-Phishing-Recommendations_for_Non-Federal_Organizations_0.pdf)"
+      },
+      "fa": {
+        "title": "دفاع در برابر فیشینگ و احراز هویت چندعاملی",
+        "description": "روال امن حساب کاربری بسازید بدون اعتماد به ظاهر فرستنده یا پیام ورود غیرمنتظره.",
+        "bodyMarkdown": "## مقدمه\n\nروال امن حساب کاربری بسازید بدون اعتماد به ظاهر فرستنده یا پیام ورود غیرمنتظره.\n\n## از مفاهیم پایه\n\nفیشینگ تلاش می‌کند افراد را وادار به اعمال ناامن مانند تحویل رمز یا تأیید ورود غیرمجاز کند. MFA عامل احراز هویت دیگری اضافه می‌کند؛ روش‌های مقاوم در برابر فیشینگ مانند کلید امنیتی صحیح برخی حملات را کاهش می‌دهند. MFA پیام مشکوک را ایمن نمی‌کند.\n\n## مثال کاربردی\n\nاگر پیامی ادعای انقضای حساب دسترسی راه دور دارد، روی لینک ورود آن کلیک نکنید. پرتال رسمی را مستقل باز کنید یا با مسیر شناخته‌شده IT تماس بگیرید. پیام را طبق فرایند سازمان گزارش کنید و درخواست احراز هویت ناخواسته را رد کنید. شواهد را بدون ارسال بی‌احتیاط پیوست مشکوک حفظ کنید.\n\n## نمودار مفهومی\n\n```text\nUnexpected request → Pause → Independent verification\n                        └→ Report\n```\n\n## نتیجه‌گیری\n\nرمز یکتا، MFA و فرایند گزارش داشته باشید. کانال مطمئن و تأیید انسانی بخشی از دفاع هستند.\n\n## منابع\n\n- [CISA — Counter-phishing recommendations](https://www.cisa.gov/sites/default/files/publications/Capacity_Enhancement_Guide-Counter-Phishing-Recommendations_for_Non-Federal_Organizations_0.pdf)"
+      }
+    }
+  },
+  {
+    "slug": "secure-web-access-control",
+    "category": "cybersecurity",
+    "subcategory": "web-security",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "password-storage-basics",
+      "defensive-security-framework",
+      "network-segmentation-policy"
+    ],
+    "sourceLinks": [
+      {
+        "title": "OWASP — Broken access control",
+        "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+      },
+      {
+        "title": "OWASP — Proactive controls",
+        "url": "https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Web access control: why hiding a button is not enough",
+        "description": "Understand the difference between interface permissions and enforced server authorization.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand the difference between interface permissions and enforced server authorization.\n\n## From the fundamentals\n\nAuthentication establishes identity; authorization decides what that identity may do. Browser code is not a trusted authority over access, because a client can send requests without using the visible interface. The server must validate identity, role, ownership and relevant context for every protected operation.\n\n## Practical example\n\nBuild an authorized local test application with two sample users and an owner-only document route. Test that the owner can retrieve the document, another user cannot and an anonymous visitor cannot. Use fake fixture data, not real customer records. Record the expected status for each case.\n\n## Concept diagram\n\n```text\nRequest → Identity check → Authorization → Document\n                   invalid/denied ────────── stop\n```\n\n## Conclusion\n\nKeep authorization checks on the server, deny by default, and include cross-user access tests in code review.\n\n## Further reading\n\n- [OWASP — Broken access control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      },
+      "fa": {
+        "title": "کنترل دسترسی وب؛ چرا پنهان کردن دکمه کافی نیست؟",
+        "description": "تفاوت مجوز ظاهری رابط و مجوز اجراشده در سرور را بفهمید.",
+        "bodyMarkdown": "## مقدمه\n\nتفاوت مجوز ظاهری رابط و مجوز اجراشده در سرور را بفهمید.\n\n## از مفاهیم پایه\n\nاحراز هویت هویت را مشخص می‌کند؛ تعیین مجوز نشان می‌دهد آن هویت چه کاری می‌تواند انجام دهد. کد مرورگر مرجع معتبر دسترسی نیست چون کلاینت می‌تواند بدون رابط قابل مشاهده درخواست بفرستد. سرور باید برای هر عملیات محافظت‌شده هویت، نقش، مالکیت و زمینه مرتبط را بررسی کند.\n\n## مثال کاربردی\n\nبرنامه آزمایشی محلی مجاز با دو کاربر نمونه و مسیر سند مخصوص مالک بسازید. بررسی کنید مالک سند را دریافت کند، کاربر دیگر نتواند و بازدیدکننده ناشناس نیز نتواند. از داده ساختگی صرفاً در محیط تست استفاده کنید نه رکورد واقعی مشتری. وضعیت مورد انتظار هر مورد را ثبت کنید.\n\n## نمودار مفهومی\n\n```text\nRequest → Identity check → Authorization → Document\n                   invalid/denied ────────── stop\n```\n\n## نتیجه‌گیری\n\nبررسی مجوز را روی سرور نگه دارید، پیش‌فرض منع باشد و تست دسترسی میان کاربران را در بازبینی کد بگنجانید.\n\n## منابع\n\n- [OWASP — Broken access control](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      }
+    }
+  },
+  {
+    "slug": "password-storage-basics",
+    "category": "cybersecurity",
+    "subcategory": "web-security",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "secure-web-access-control",
+      "defensive-security-framework",
+      "network-segmentation-policy"
+    ],
+    "sourceLinks": [
+      {
+        "title": "OWASP — Password storage",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP — Proactive controls",
+        "url": "https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Password storage: hashing is not encryption",
+        "description": "Learn why authentication systems should use dedicated salted password-hashing methods.",
+        "bodyMarkdown": "## Introduction\n\nLearn why authentication systems should use dedicated salted password-hashing methods.\n\n## From the fundamentals\n\nEncryption can be reversed with the appropriate key; password verification generally does not require the original password to be recovered. Dedicated password-hashing algorithms add computational or memory cost that slows offline guessing. Unique salts prevent identical passwords from simply having identical stored representations.\n\n## Practical example\n\nWhen integrating login into a web application, prefer the framework's established password-hashing API and review recommended settings such as Argon2id parameters. Do not create a custom SHA-256 password scheme. Ensure login logs and error messages do not reveal submitted passwords.\n\n## Concept diagram\n\n```text\nPassword + per-user salt → password KDF → stored verifier\n```\n\n## Conclusion\n\nRely on established authentication components, review current configuration guidance, and plan secure password reset as well as storage.\n\n## Further reading\n\n- [OWASP — Password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      },
+      "fa": {
+        "title": "ذخیره رمز عبور؛ هش با رمزنگاری فرق دارد",
+        "description": "علت استفاده سامانه احراز هویت از روش تخصصی هش رمز عبور همراه Salt را یاد بگیرید.",
+        "bodyMarkdown": "## مقدمه\n\nعلت استفاده سامانه احراز هویت از روش تخصصی هش رمز عبور همراه Salt را یاد بگیرید.\n\n## از مفاهیم پایه\n\nرمزنگاری با کلید مناسب قابل بازگشت است؛ برای اعتبارسنجی رمز عبور معمولاً نیازی به بازگرداندن رمز اصلی نیست. الگوریتم تخصصی هش رمز هزینه محاسباتی یا حافظه ایجاد می‌کند تا حدس آفلاین کندتر شود. Salt یکتا مانع نمایش ذخیره‌شده کاملاً مشابه برای رمزهای یکسان می‌شود.\n\n## مثال کاربردی\n\nبرای اضافه کردن ورود به برنامه وب از API آزموده‌شده هش رمز در فریم‌ورک استفاده کنید و تنظیمات توصیه‌شده مانند پارامترهای Argon2id را بررسی کنید. روش اختصاصی SHA-256 برای رمز نسازید. مطمئن شوید گزارش ورود و پیام خطا رمز واردشده را افشا نمی‌کنند.\n\n## نمودار مفهومی\n\n```text\nPassword + per-user salt → password KDF → stored verifier\n```\n\n## نتیجه‌گیری\n\nبه اجزای معتبر احراز هویت تکیه کنید، راهنمای تنظیم فعلی را بررسی کنید و علاوه بر ذخیره، بازنشانی امن رمز را طراحی کنید.\n\n## منابع\n\n- [OWASP — Password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      }
+    }
+  },
+  {
+    "slug": "authorized-lab-checklist",
+    "category": "cybersecurity",
+    "subcategory": "defensive-tools",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "defensive-security-framework",
+      "network-segmentation-policy",
+      "phishing-and-mfa"
+    ],
+    "sourceLinks": [
+      {
+        "title": "NIST — Cybersecurity Framework 2.0",
+        "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+      },
+      {
+        "title": "OWASP — Proactive controls",
+        "url": "https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Build a safe and authorized security learning lab",
+        "description": "Practice defensive validation with defined scope, isolated systems and repeatable observations.",
+        "bodyMarkdown": "## Introduction\n\nPractice defensive validation with defined scope, isolated systems and repeatable observations.\n\n## From the fundamentals\n\nSecurity validation requires authorization and a known scope. An isolated lab limits impact on unrelated devices. A good exercise specifies objective, permitted methods, test data, success criteria, recovery and evidence handling before any technical testing begins.\n\n## Practical example\n\nCreate two VMs on a host-only virtual subnet. Configure one to provide a local demo web page and the other to verify expected HTTP and denied network access. Snapshot the lab, record observations, change a defensive setting and repeat the same approved checks.\n\n## Concept diagram\n\n```text\nTester VM ── isolated switch ── Demo VM\n           no unrelated networks\n```\n\n## Conclusion\n\nMeasure defensive behavior rather than collecting unrelated data. Stop if a target lies outside the approved scope.\n\n## Further reading\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      },
+      "fa": {
+        "title": "چگونه آزمایشگاه امنیتی مجاز و ایمن بسازیم؟",
+        "description": "اعتبارسنجی دفاعی را با محدوده تعریف‌شده، سامانه‌های ایزوله و مشاهدات تکرارپذیر تمرین کنید.",
+        "bodyMarkdown": "## مقدمه\n\nاعتبارسنجی دفاعی را با محدوده تعریف‌شده، سامانه‌های ایزوله و مشاهدات تکرارپذیر تمرین کنید.\n\n## از مفاهیم پایه\n\nاعتبارسنجی امنیتی به مجوز و محدوده معلوم نیاز دارد. آزمایشگاه ایزوله اثر روی تجهیزات نامرتبط را محدود می‌کند. تمرین خوب پیش از تست فنی هدف، روش مجاز، داده تست، معیار موفقیت، بازیابی و مدیریت شواهد را مشخص می‌کند.\n\n## مثال کاربردی\n\nدو VM در ساب‌نت مجازی Host-only بسازید. یکی صفحه وب نمایشی محلی ارائه کند و دیگری دسترسی HTTP مورد انتظار و عدم دسترسی مورد انتظار را بررسی کند. Snapshot بگیرید، مشاهدات را ثبت کنید، تنظیم دفاعی را تغییر دهید و همان بررسی مجاز را تکرار کنید.\n\n## نمودار مفهومی\n\n```text\nTester VM ── isolated switch ── Demo VM\n           no unrelated networks\n```\n\n## نتیجه‌گیری\n\nبه‌جای جمع‌آوری داده نامرتبط رفتار دفاعی را اندازه‌ بگیرید. اگر هدف خارج از محدوده مجاز است متوقف شوید.\n\n## منابع\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)\n- [OWASP — Proactive controls](https://devguide.owasp.org/en/05-implementation/01-documentation/01-proactive-controls/)"
+      }
+    }
+  },
+  {
+    "slug": "python-network-functions",
+    "category": "programming-development",
+    "subcategory": "python",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-ipaddress-library",
+      "javascript-json-and-fetch",
+      "react-state-and-components"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Python — Control flow",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Python functions for repeatable network tasks",
+        "description": "Replace repeated arithmetic with clear function parameters and return values.",
+        "bodyMarkdown": "## Introduction\n\nReplace repeated arithmetic with clear function parameters and return values.\n\n## From the fundamentals\n\nA function accepts arguments, performs a defined operation and can return a result. Validating arguments at the boundary prevents invalid values from flowing into later calculations. Small functions with clear names are easier to test than scripts that combine input, calculations and presentation.\n\n## Practical example\n\nAn engineer repeatedly needs the total IPv4 block size for various prefixes. Implement a function that checks the prefix is an integer between 0 and 32. Test /24, /28 and /32, and explicitly reject an invalid /33 rather than returning misleading results.\n\n## Concept diagram\n\n```text\nPrefix → validate → calculate → return total addresses\n```\n\n## Optional lab\n\n```python\ndef address_count(prefix):\n    # Reject non-integer or out-of-range prefixes.\n    if type(prefix) is not int or not 0 <= prefix <= 32:\n        raise ValueError('Invalid IPv4 prefix')\n    return 2 ** (32 - prefix)\n\nassert address_count(28) == 16\nassert address_count(32) == 1\n```\n\n## Conclusion\n\nBuild small units, test boundary cases and keep user input separate from the function that performs calculations.\n\n## Further reading\n\n- [Python — Control flow](https://docs.python.org/3/tutorial/controlflow.html)"
+      },
+      "fa": {
+        "title": "توابع پایتون برای وظایف تکرارشونده شبکه",
+        "description": "محاسبات تکراری را با ورودی و خروجی روشن توابع جایگزین کنید.",
+        "bodyMarkdown": "## مقدمه\n\nمحاسبات تکراری را با ورودی و خروجی روشن توابع جایگزین کنید.\n\n## از مفاهیم پایه\n\nتابع ورودی می‌گیرد، عملیات مشخص انجام می‌دهد و می‌تواند نتیجه برگرداند. اعتبارسنجی ورودی در مرز تابع از ورود مقدار نامعتبر به محاسبات بعدی جلوگیری می‌کند. توابع کوچک با نام روشن از اسکریپت ترکیبی ورودی، محاسبه و ارائه راحت‌تر آزمایش می‌شوند.\n\n## مثال کاربردی\n\nمهندس شبکه بارها اندازه کل بلوک IPv4 را برای پیشوندهای مختلف نیاز دارد. تابعی بسازید که عدد صحیح بین ۰ تا ۳۲ را قبول کند. /24، /28 و /32 را آزمایش کنید و /33 نامعتبر را صریحاً رد کنید تا نتیجه گمراه‌کننده نگیرید.\n\n## نمودار مفهومی\n\n```text\nPrefix → validate → calculate → return total addresses\n```\n\n## تمرین آزمایشگاهی\n\n```python\ndef address_count(prefix):\n    # Reject non-integer or out-of-range prefixes.\n    if type(prefix) is not int or not 0 <= prefix <= 32:\n        raise ValueError('Invalid IPv4 prefix')\n    return 2 ** (32 - prefix)\n\nassert address_count(28) == 16\nassert address_count(32) == 1\n```\n\n## نتیجه‌گیری\n\nواحدهای کوچک بسازید، حالت‌های مرزی را تست کنید و ورودی کاربر را از تابع محاسبات جدا نگه دارید.\n\n## منابع\n\n- [Python — Control flow](https://docs.python.org/3/tutorial/controlflow.html)"
+      }
+    }
+  },
+  {
+    "slug": "python-ipaddress-library",
+    "category": "programming-development",
+    "subcategory": "python",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "javascript-json-and-fetch",
+      "react-state-and-components"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Python — ipaddress library",
+        "url": "https://docs.python.org/3/library/ipaddress.html"
+      },
+      {
+        "title": "Cisco — CCNA course objectives",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Calculate subnets with Python's ipaddress module",
+        "description": "Use Python's standard library to calculate an IPv4 network and avoid manual bit mistakes.",
+        "bodyMarkdown": "## Introduction\n\nUse Python's standard library to calculate an IPv4 network and avoid manual bit mistakes.\n\n## From the fundamentals\n\nThe ipaddress module represents addresses, interfaces and networks as typed objects. IPv4Network has properties for network address, broadcast address, prefix length and total addresses. If an input contains host bits, strict=False normalizes it to the containing network; strict=True instead rejects non-network inputs.\n\n## Practical example\n\nNormalize 192.168.10.70/28 and inspect the resulting network address and broadcast address. If the tool must accept only a network identifier, use strict validation. Never allocate all addresses of a typical broadcast subnet as hosts; distinguish /31 and /32 behavior.\n\n## Concept diagram\n\n```text\n192.168.10.70/28 → IPv4Network → 192.168.10.64/28\n```\n\n## Optional lab\n\n```python\nfrom ipaddress import IPv4Network\nnet = IPv4Network('192.168.10.70/28', strict=False)\nprint(net.network_address)\nprint(net.broadcast_address)\nprint(net.num_addresses)\n```\n\n## Conclusion\n\nChoose a typed network library and validate the user's intent rather than trusting string manipulation.\n\n## Further reading\n\n- [Python — ipaddress library](https://docs.python.org/3/library/ipaddress.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      },
+      "fa": {
+        "title": "محاسبه ساب‌نت با ماژول ipaddress پایتون",
+        "description": "با کتابخانه استاندارد پایتون شبکه IPv4 را محاسبه کنید و خطای محاسبه دستی بیت را کاهش دهید.",
+        "bodyMarkdown": "## مقدمه\n\nبا کتابخانه استاندارد پایتون شبکه IPv4 را محاسبه کنید و خطای محاسبه دستی بیت را کاهش دهید.\n\n## از مفاهیم پایه\n\nماژول ipaddress آدرس، رابط و شبکه را به‌صورت اشیای مشخص نمایش می‌دهد. IPv4Network ویژگی‌هایی برای آدرس شبکه، برادکست، طول پیشوند و تعداد کل دارد. اگر ورودی دارای بیت‌های میزبان باشد، strict=False آن را به شبکه مربوط تبدیل می‌کند؛ strict=True چنین ورودی‌ای را رد می‌کند.\n\n## مثال کاربردی\n\nآدرس 192.168.10.70/28 را نرمال کنید و آدرس شبکه و برادکست نتیجه را ببینید. اگر ابزار صرفاً شناسه شبکه می‌پذیرد، اعتبارسنجی Strict را به کار ببرید. همه آدرس‌های ساب‌نت برادکست معمولی را به میزبان تخصیص ندهید؛ رفتار /31 و /32 را جدا کنید.\n\n## نمودار مفهومی\n\n```text\n192.168.10.70/28 → IPv4Network → 192.168.10.64/28\n```\n\n## تمرین آزمایشگاهی\n\n```python\nfrom ipaddress import IPv4Network\nnet = IPv4Network('192.168.10.70/28', strict=False)\nprint(net.network_address)\nprint(net.broadcast_address)\nprint(net.num_addresses)\n```\n\n## نتیجه‌گیری\n\nکتابخانه شبکه‌ای معتبر انتخاب کنید و منظور کاربر را بررسی کنید؛ به دستکاری رشته اعتماد نکنید.\n\n## منابع\n\n- [Python — ipaddress library](https://docs.python.org/3/library/ipaddress.html)\n- [Cisco — CCNA course objectives](https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html)"
+      }
+    }
+  },
+  {
+    "slug": "javascript-json-and-fetch",
+    "category": "programming-development",
+    "subcategory": "javascript",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "python-ipaddress-library",
+      "react-state-and-components"
+    ],
+    "sourceLinks": [
+      {
+        "title": "MDN — JSON",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+      },
+      {
+        "title": "MDN — Using Fetch",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "JavaScript: reading a JSON API safely",
+        "description": "Understand JSON parsing, HTTP failure handling and the difference between data and executable code.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand JSON parsing, HTTP failure handling and the difference between data and executable code.\n\n## From the fundamentals\n\nJSON is a data format. JSON.parse converts supported JSON text into JavaScript values; JSON.stringify serializes compatible values. Fetch returns a Promise for a Response, even for many HTTP error statuses. Check response.ok before decoding the body and validate that the decoded structure matches what your code needs.\n\n## Practical example\n\nCreate a local test endpoint that returns an object with a title. Fetch it, check the status and verify title is a string. Display the title as text instead of injecting the response as HTML. Test the same function when the endpoint returns a 404 or malformed data.\n\n## Concept diagram\n\n```text\nHTTP request → status check → JSON decode → shape check → text\n```\n\n## Optional lab\n\n```javascript\nasync function getTitle() {\n  const res = await fetch('/api/example');\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  const data = await res.json();\n  if (typeof data.title !== 'string') throw new Error('Invalid title');\n  return data.title;\n}\n```\n\n## Conclusion\n\nTreat responses as untrusted data and cover both HTTP errors and malformed data.\n\n## Further reading\n\n- [MDN — JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON)\n- [MDN — Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)"
+      },
+      "fa": {
+        "title": "جاوااسکریپت؛ خواندن امن API با JSON",
+        "description": "تجزیه JSON، مدیریت شکست HTTP و تفاوت داده با کد اجرایی را یاد بگیرید.",
+        "bodyMarkdown": "## مقدمه\n\nتجزیه JSON، مدیریت شکست HTTP و تفاوت داده با کد اجرایی را یاد بگیرید.\n\n## از مفاهیم پایه\n\nJSON قالب داده است. JSON.parse متن JSON معتبر را به مقادیر جاوااسکریپت تبدیل می‌کند و JSON.stringify مقادیر سازگار را سریال می‌کند. Fetch برای بسیاری از وضعیت‌های خطای HTTP نیز Promise یک Response را برمی‌گرداند. قبل از خواندن بدنه response.ok و پس از آن ساختار داده را بررسی کنید.\n\n## مثال کاربردی\n\nEndpoint محلی تست بسازید که آبجکتی با title بدهد. با Fetch آن را بگیرید، وضعیت و رشته بودن title را بررسی کنید. عنوان را به عنوان متن نشان دهید نه تزریق پاسخ به HTML. تابع را با پاسخ ۴۰۴ یا داده نامعتبر هم آزمایش کنید.\n\n## نمودار مفهومی\n\n```text\nHTTP request → status check → JSON decode → shape check → text\n```\n\n## تمرین آزمایشگاهی\n\n```javascript\nasync function getTitle() {\n  const res = await fetch('/api/example');\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  const data = await res.json();\n  if (typeof data.title !== 'string') throw new Error('Invalid title');\n  return data.title;\n}\n```\n\n## نتیجه‌گیری\n\nپاسخ را داده غیرقابل اعتماد بدانید و هم خطای HTTP و هم داده نامعتبر را پوشش دهید.\n\n## منابع\n\n- [MDN — JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON)\n- [MDN — Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)"
+      }
+    }
+  },
+  {
+    "slug": "react-state-and-components",
+    "category": "programming-development",
+    "subcategory": "react",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "python-ipaddress-library",
+      "javascript-json-and-fetch"
+    ],
+    "sourceLinks": [
+      {
+        "title": "React — Adding interactivity",
+        "url": "https://react.dev/learn/adding-interactivity"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "React state and components: a useful first interaction",
+        "description": "Learn why state should describe changing UI information instead of manually editing the page.",
+        "bodyMarkdown": "## Introduction\n\nLearn why state should describe changing UI information instead of manually editing the page.\n\n## From the fundamentals\n\nA React component returns a description of its interface. Props carry inputs from a parent, while state stores information that changes across renders. useState returns the current state and a setter. An event handler can update state, allowing React to render the next result.\n\n## Practical example\n\nBuild a small button controlling whether an article's explanation is visible. The same Boolean should drive both the content and the accessible expanded state. Avoid storing a second redundant state that can disagree with the first. Verify both transitions with keyboard interaction.\n\n## Concept diagram\n\n```text\nClick → setExpanded → render content and aria-expanded\n```\n\n## Optional lab\n\n```jsx\nimport { useState } from 'react';\nexport default function Detail() {\n  const [expanded, setExpanded] = useState(false);\n  return <section><button aria-expanded={expanded}\n    onClick={() => setExpanded(v => !v)}>Details</button>\n    {expanded && <p>IPv4 addresses contain 32 bits.</p>}\n  </section>;\n}\n```\n\n## Conclusion\n\nKeep the smallest state that represents the interface; derive dependent information during rendering.\n\n## Further reading\n\n- [React — Adding interactivity](https://react.dev/learn/adding-interactivity)"
+      },
+      "fa": {
+        "title": "کامپوننت و State در React؛ اولین تعامل کاربردی",
+        "description": "یاد بگیرید چرا State اطلاعات متغیر رابط را توصیف می‌کند نه تغییر دستی صفحه.",
+        "bodyMarkdown": "## مقدمه\n\nیاد بگیرید چرا State اطلاعات متغیر رابط را توصیف می‌کند نه تغییر دستی صفحه.\n\n## از مفاهیم پایه\n\nکامپوننت React توصیف رابط را برمی‌گرداند. Props ورودی والد را انتقال می‌دهد و State اطلاعات متغیر بین رندرها را نگه می‌دارد. useState مقدار فعلی و تابع تنظیم آن را می‌دهد. رویداد می‌تواند State را تغییر دهد تا React نتیجه جدید را رندر کند.\n\n## مثال کاربردی\n\nدکمه کوچکی بسازید که نمایش توضیحات مقاله را کنترل کند. همان مقدار بولی باید محتوا و وضعیت دسترس‌پذیری expanded را تعیین کند. State دوم تکراری که می‌تواند با اولی ناسازگار شود نسازید. هر دو تغییر را با صفحه‌کلید بررسی کنید.\n\n## نمودار مفهومی\n\n```text\nClick → setExpanded → render content and aria-expanded\n```\n\n## تمرین آزمایشگاهی\n\n```jsx\nimport { useState } from 'react';\nexport default function Detail() {\n  const [expanded, setExpanded] = useState(false);\n  return <section><button aria-expanded={expanded}\n    onClick={() => setExpanded(v => !v)}>Details</button>\n    {expanded && <p>IPv4 addresses contain 32 bits.</p>}\n  </section>;\n}\n```\n\n## نتیجه‌گیری\n\nکمترین State لازم را نگه دارید و اطلاعات وابسته را هنگام رندر از آن به دست آورید.\n\n## منابع\n\n- [React — Adding interactivity](https://react.dev/learn/adding-interactivity)"
+      }
+    }
+  },
+  {
+    "slug": "wordpress-headless-rest",
+    "category": "programming-development",
+    "subcategory": "wordpress",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "python-ipaddress-library",
+      "javascript-json-and-fetch"
+    ],
+    "sourceLinks": [
+      {
+        "title": "WordPress — REST API Handbook",
+        "url": "https://developer.wordpress.org/rest-api/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Headless WordPress: content without the classic theme",
+        "description": "Understand how a CMS can manage content while another application renders the website.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand how a CMS can manage content while another application renders the website.\n\n## From the fundamentals\n\nWith a headless approach, the familiar WordPress editorial workflow remains in the CMS and a separate frontend obtains content over an API. The REST API sends structured JSON. Public content may be read publicly; drafts, private data and administrative mutations need appropriate authorization.\n\n## Practical example\n\nOn a local WordPress staging installation, publish a harmless sample post and query its API endpoint. Connect frontend rendering to the returned title and content. Keep authentication secrets server-side and verify that an unpublished draft is not returned on the public endpoint. Sanitize rendered rich content.\n\n## Concept diagram\n\n```text\nEditor → WordPress CMS → public API → Frontend\n```\n\n## Optional lab\n\n```bash\ncurl 'http://localhost/wp-json/wp/v2/posts?per_page=5'\n```\n\n## Conclusion\n\nPlan preview, caching, updates, translations and access control together. Headless introduces integration responsibilities, not automatic speed or security.\n\n## Further reading\n\n- [WordPress — REST API Handbook](https://developer.wordpress.org/rest-api/)"
+      },
+      "fa": {
+        "title": "وردپرس Headless؛ محتوا بدون قالب کلاسیک",
+        "description": "متوجه شوید چگونه CMS محتوا را مدیریت می‌کند در حالی‌که برنامه دیگری سایت را نمایش می‌دهد.",
+        "bodyMarkdown": "## مقدمه\n\nمتوجه شوید چگونه CMS محتوا را مدیریت می‌کند در حالی‌که برنامه دیگری سایت را نمایش می‌دهد.\n\n## از مفاهیم پایه\n\nدر رویکرد Headless فرایند آشنای ویرایش وردپرس در CMS باقی می‌ماند و فرانت‌اند جداگانه محتوا را از API می‌گیرد. REST API داده ساختاریافته JSON ارسال می‌کند. محتوای عمومی قابل خواندن عمومی است؛ پیش‌نویس، داده خصوصی و عملیات مدیریتی به مجوز مناسب نیاز دارند.\n\n## مثال کاربردی\n\nدر نصب آزمایشی محلی وردپرس یک نوشته نمونه بی‌خطر منتشر کنید و Endpoint آن را پرس‌وجو کنید. نمایش فرانت‌اند را به عنوان و محتوای برگشتی متصل کنید. اطلاعات احراز هویت را سمت سرور نگه دارید و مطمئن شوید پیش‌نویس منتشرنشده در Endpoint عمومی بازنمی‌گردد. محتوای غنی نمایش داده‌شده را پاکسازی کنید.\n\n## نمودار مفهومی\n\n```text\nEditor → WordPress CMS → public API → Frontend\n```\n\n## تمرین آزمایشگاهی\n\n```bash\ncurl 'http://localhost/wp-json/wp/v2/posts?per_page=5'\n```\n\n## نتیجه‌گیری\n\nپیش‌نمایش، کش، به‌روزرسانی، ترجمه و کنترل دسترسی را با هم طراحی کنید. Headless مسئولیت یکپارچه‌سازی ایجاد می‌کند، نه سرعت یا امنیت خودکار.\n\n## منابع\n\n- [WordPress — REST API Handbook](https://developer.wordpress.org/rest-api/)"
+      }
+    }
+  },
+  {
+    "slug": "git-pull-request-workflow",
+    "category": "programming-development",
+    "subcategory": "git-github",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "python-ipaddress-library",
+      "javascript-json-and-fetch"
+    ],
+    "sourceLinks": [
+      {
+        "title": "GitHub — Quickstart for pull requests",
+        "url": "https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Git and pull requests: review changes before merging",
+        "description": "Use a feature branch, focused commits and documented review to reduce deployment mistakes.",
+        "bodyMarkdown": "## Introduction\n\nUse a feature branch, focused commits and documented review to reduce deployment mistakes.\n\n## From the fundamentals\n\nGit records snapshots in commits and supports branches that can develop independently. A pull request is a collaboration workflow for proposing and reviewing a branch's changes against another branch. It does not replace testing or require that every proposal be merged.\n\n## Practical example\n\nIn a test repository, make an article-layout change on a feature branch. Commit only the intended files, run the project's checks, push the branch and open a review request describing why the change was made. Ask another reviewer to inspect the diff and check accessibility before merging.\n\n## Concept diagram\n\n```text\nmain → feature branch → commits → review → merge\n```\n\n## Optional lab\n\n```bash\ngit switch -c improve-article-layout\ngit status\n# Stage the intended file only after review.\ngit add README.md\ngit commit -m 'Document article layout'\n```\n\n## Conclusion\n\nKeep commits focused and never include passwords or private configuration in a repository.\n\n## Further reading\n\n- [GitHub — Quickstart for pull requests](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart)"
+      },
+      "fa": {
+        "title": "Git و Pull Request؛ بازبینی تغییر قبل از ادغام",
+        "description": "با شاخه قابلیت، کامیت متمرکز و بازبینی مستند خطاهای استقرار را کاهش دهید.",
+        "bodyMarkdown": "## مقدمه\n\nبا شاخه قابلیت، کامیت متمرکز و بازبینی مستند خطاهای استقرار را کاهش دهید.\n\n## از مفاهیم پایه\n\nGit تصویر لحظه‌ای تغییر را در Commit ثبت و شاخه‌های توسعه مستقل ایجاد می‌کند. Pull Request فرایند همکاری برای پیشنهاد و بازبینی تغییر یک شاخه نسبت به شاخه دیگر است. جایگزین تست نیست و لازم نیست هر پیشنهاد ادغام شود.\n\n## مثال کاربردی\n\nدر مخزن آزمایشی تغییر قالب مقاله را روی شاخه قابلیت انجام دهید. فقط فایل‌های موردنظر را Commit کنید، بررسی‌های پروژه را اجرا کنید، شاخه را Push کنید و درخواست بازبینی همراه دلیل تغییر باز کنید. از بازبین بخواهید Diff را بررسی و پیش از ادغام دسترس‌پذیری را چک کند.\n\n## نمودار مفهومی\n\n```text\nmain → feature branch → commits → review → merge\n```\n\n## تمرین آزمایشگاهی\n\n```bash\ngit switch -c improve-article-layout\ngit status\n# Stage the intended file only after review.\ngit add README.md\ngit commit -m 'Document article layout'\n```\n\n## نتیجه‌گیری\n\nکامیت را متمرکز نگه دارید و هرگز رمز یا پیکربندی خصوصی را در مخزن قرار ندهید.\n\n## منابع\n\n- [GitHub — Quickstart for pull requests](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart)"
+      }
+    }
+  },
+  {
+    "slug": "docker-images-and-data",
+    "category": "programming-development",
+    "subcategory": "devops",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "python-network-functions",
+      "python-ipaddress-library",
+      "javascript-json-and-fetch"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Docker — Get started with containers",
+        "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Docker images, containers and persistent data",
+        "description": "Learn the lifecycle differences that prevent losing data during container replacement.",
+        "bodyMarkdown": "## Introduction\n\nLearn the lifecycle differences that prevent losing data during container replacement.\n\n## From the fundamentals\n\nAn image is a packaged artifact used to create containers. A container is a runtime instance that may be removed and re-created. A named volume or another intentional persistent-storage mechanism keeps selected data independent of a container's writable layer. Persistence still needs backups.\n\n## Practical example\n\nRun a disposable web-service container in a lab. Store any intentionally persistent data in a named volume and verify how it behaves when you recreate the container. Inspect the image source and use a reviewed version, rather than installing arbitrary containers into production.\n\n## Concept diagram\n\n```text\nImage → container instance\n              │\n         persistent volume → backup\n```\n\n## Optional lab\n\n```bash\ndocker image ls\ndocker ps -a\ndocker volume ls\n```\n\n## Conclusion\n\nTreat containers as replaceable and data as a managed asset. Test backup and restoration independently.\n\n## Further reading\n\n- [Docker — Get started with containers](https://docs.docker.com/learn/paths/get-started-with-docker-containers/)"
+      },
+      "fa": {
+        "title": "ایمیج، کانتینر و داده پایدار در Docker",
+        "description": "تفاوت چرخه عمر را بیاموزید تا هنگام جایگزینی کانتینر داده از دست نرود.",
+        "bodyMarkdown": "## مقدمه\n\nتفاوت چرخه عمر را بیاموزید تا هنگام جایگزینی کانتینر داده از دست نرود.\n\n## از مفاهیم پایه\n\nایمیج بسته‌ای برای ایجاد کانتینر است. کانتینر نمونه اجرایی است که ممکن است حذف و دوباره ایجاد شود. Volume نام‌دار یا روش ذخیره پایدار دیگری داده منتخب را مستقل از لایه قابل نوشتن کانتینر نگه می‌دارد. داده پایدار نیز به بکاپ نیاز دارد.\n\n## مثال کاربردی\n\nکانتینر آزمایشی سرویس وب اجرا کنید. داده‌ای که باید پایدار بماند را در Volume نام‌دار ذخیره و رفتار آن پس از ساخت دوباره کانتینر را بررسی کنید. منبع ایمیج و نسخه بازبینی‌شده را بررسی کنید و کانتینر دلخواه را مستقیم وارد تولید نکنید.\n\n## نمودار مفهومی\n\n```text\nImage → container instance\n              │\n         persistent volume → backup\n```\n\n## تمرین آزمایشگاهی\n\n```bash\ndocker image ls\ndocker ps -a\ndocker volume ls\n```\n\n## نتیجه‌گیری\n\nکانتینر را جایگزین‌پذیر و داده را دارایی مدیریت‌شده ببینید. پشتیبان و بازگردانی را مستقل آزمایش کنید.\n\n## منابع\n\n- [Docker — Get started with containers](https://docs.docker.com/learn/paths/get-started-with-docker-containers/)"
+      }
+    }
+  },
+  {
+    "slug": "local-ai-cpu-lab",
+    "category": "artificial-intelligence",
+    "subcategory": "local-ai",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "llm-context-and-tokens",
+      "machine-learning-train-test",
+      "prompt-design-and-verification"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Ollama — Quickstart",
+        "url": "https://docs.ollama.com/quickstart"
+      },
+      {
+        "title": "Ollama — FAQ",
+        "url": "https://docs.ollama.com/faq"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Run a language model locally in a CPU-only lab",
+        "description": "Plan a small model experiment around available RAM, model size and measured performance.",
+        "bodyMarkdown": "## Introduction\n\nPlan a small model experiment around available RAM, model size and measured performance.\n\n## From the fundamentals\n\nA local model runtime loads model weights and additional working memory to produce tokens. Smaller quantized models can require less memory and bandwidth than larger models, often with quality tradeoffs. Context length, concurrency, model format and host resources influence memory and throughput.\n\n## Practical example\n\nAfter installing a trusted local runtime, consult its model library and select a small supported text model. Run an identical short prompt several times and record response quality, load time and tokens per second. Increase the context only after observing memory usage. Keep the service bound to localhost during testing.\n\n## Concept diagram\n\n```text\nPrompt → local runtime → model weights + context → response\n```\n\n## Optional lab\n\n```bash\nollama --version\nollama list\nollama ps\n```\n\n## Conclusion\n\nCompare actual results on your own hardware, and do not assume offline operation alone guarantees trustworthy outputs.\n\n## Further reading\n\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Ollama — FAQ](https://docs.ollama.com/faq)"
+      },
+      "fa": {
+        "title": "اجرای مدل زبانی محلی در آزمایشگاه بدون GPU",
+        "description": "آزمایش مدل کوچک را با توجه به RAM، اندازه مدل و عملکرد اندازه‌گیری‌شده برنامه‌ریزی کنید.",
+        "bodyMarkdown": "## مقدمه\n\nآزمایش مدل کوچک را با توجه به RAM، اندازه مدل و عملکرد اندازه‌گیری‌شده برنامه‌ریزی کنید.\n\n## از مفاهیم پایه\n\nمحیط اجرای مدل محلی وزن‌ها و حافظه کاری اضافی را برای تولید توکن بارگیری می‌کند. مدل کوچک Quantized ممکن است حافظه و پهنای باند کمتری نسبت به مدل بزرگ نیاز داشته باشد، معمولاً همراه تفاوت کیفیت. طول Context، هم‌زمانی، قالب مدل و منابع میزبان بر حافظه و نرخ تولید اثر دارند.\n\n## مثال کاربردی\n\nپس از نصب محیط اجرای معتبر، کتابخانه مدل‌ها را بررسی و مدل متنی کوچک پشتیبانی‌شده انتخاب کنید. چند بار Prompt کوتاه یکسان اجرا و کیفیت پاسخ، زمان بارگیری و توکن بر ثانیه را ثبت کنید. Context را فقط پس از مشاهده مصرف حافظه افزایش دهید. سرویس را در طول تست محدود به localhost نگه دارید.\n\n## نمودار مفهومی\n\n```text\nPrompt → local runtime → model weights + context → response\n```\n\n## تمرین آزمایشگاهی\n\n```bash\nollama --version\nollama list\nollama ps\n```\n\n## نتیجه‌گیری\n\nنتایج واقعی سخت‌افزار خود را مقایسه کنید. آفلاین بودن به‌تنهایی پاسخ قابل اعتماد را تضمین نمی‌کند.\n\n## منابع\n\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Ollama — FAQ](https://docs.ollama.com/faq)"
+      }
+    }
+  },
+  {
+    "slug": "llm-context-and-tokens",
+    "category": "artificial-intelligence",
+    "subcategory": "llm",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "local-ai-cpu-lab",
+      "machine-learning-train-test",
+      "prompt-design-and-verification"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Ollama — FAQ",
+        "url": "https://docs.ollama.com/faq"
+      },
+      {
+        "title": "Ollama — Quickstart",
+        "url": "https://docs.ollama.com/quickstart"
+      },
+      {
+        "title": "Microsoft Learn — LLM Fundamentals",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Context windows and tokens in a language model",
+        "description": "Understand why adding more material changes memory usage, costs and the model's task.",
+        "bodyMarkdown": "## Introduction\n\nUnderstand why adding more material changes memory usage, costs and the model's task.\n\n## From the fundamentals\n\nLanguage models process tokenized sequences rather than directly reading whole documents as a human does. The context includes the input and generated sequence that the runtime can handle within its configured limits. Longer contexts can require more resources, and unrelated or conflicting material can make answers harder to evaluate.\n\n## Practical example\n\nCompare two prompts in a local model: one contains an irrelevant long log, the other only the relevant DHCP error and a precise request. Record model answers and runtime memory rather than assuming that longer context always helps. Redact secrets before adding real diagnostic information.\n\n## Concept diagram\n\n```text\nText → tokenizer → token sequence → model → output tokens\n```\n\n## Conclusion\n\nUse the relevant evidence, respect model limits and verify technical answers against documentation.\n\n## Further reading\n\n- [Ollama — FAQ](https://docs.ollama.com/faq)\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Microsoft Learn — LLM Fundamentals](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals)"
+      },
+      "fa": {
+        "title": "پنجره زمینه و توکن در مدل زبانی",
+        "description": "بفهمید چرا اضافه کردن متن بیشتر بر حافظه، هزینه و مسئله مدل اثر می‌گذارد.",
+        "bodyMarkdown": "## مقدمه\n\nبفهمید چرا اضافه کردن متن بیشتر بر حافظه، هزینه و مسئله مدل اثر می‌گذارد.\n\n## از مفاهیم پایه\n\nمدل زبانی یک دنباله توکن‌شده پردازش می‌کند نه اینکه سند کامل را مانند انسان بخواند. Context شامل ورودی و دنباله تولیدی است که محیط اجرا در محدودیت تنظیم‌شده می‌تواند مدیریت کند. Context طولانی‌تر ممکن است منابع بیشتری بخواهد و مطالب نامرتبط یا متناقض ارزیابی پاسخ را دشوار کند.\n\n## مثال کاربردی\n\nدو Prompt را در مدل محلی مقایسه کنید: یکی گزارش طولانی نامرتبط دارد و دیگری فقط خطای DHCP مرتبط و یک درخواست دقیق. پاسخ مدل و حافظه مصرفی را ثبت کنید و فرض نکنید Context بیشتر همیشه بهتر است. قبل از افزودن اطلاعات عیب‌یابی واقعی اسرار را حذف کنید.\n\n## نمودار مفهومی\n\n```text\nText → tokenizer → token sequence → model → output tokens\n```\n\n## نتیجه‌گیری\n\nاز شواهد مرتبط استفاده کنید، محدودیت مدل را رعایت کنید و پاسخ فنی را با مستندات بررسی کنید.\n\n## منابع\n\n- [Ollama — FAQ](https://docs.ollama.com/faq)\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Microsoft Learn — LLM Fundamentals](https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals)"
+      }
+    }
+  },
+  {
+    "slug": "machine-learning-train-test",
+    "category": "artificial-intelligence",
+    "subcategory": "machine-learning",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "local-ai-cpu-lab",
+      "llm-context-and-tokens",
+      "prompt-design-and-verification"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Microsoft Learn — Introduction to machine learning",
+        "url": "https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Training and testing in machine learning",
+        "description": "Learn why a model's performance must be measured on data it did not learn from.",
+        "bodyMarkdown": "## Introduction\n\nLearn why a model's performance must be measured on data it did not learn from.\n\n## From the fundamentals\n\nSupervised learning fits a model to examples paired with target values. Training data is used for learning; separate validation and test data can support model selection and final evaluation. Leakage occurs when information unavailable in real-world prediction reaches the model during evaluation, making results misleading.\n\n## Practical example\n\nImagine predicting tomorrow's bandwidth demand from yesterday's measurements. Split measurements chronologically, fit using past data and evaluate on a later period. Compare the model with a simple baseline such as the previous day's value. Avoid using later measurements as input features.\n\n## Concept diagram\n\n```text\nOlder data → Train → Model\nLater data ─────────→ Test\n```\n\n## Conclusion\n\nA plausible demo is not evidence of generalization. Choose meaningful splits and metrics before training.\n\n## Further reading\n\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)"
+      },
+      "fa": {
+        "title": "آموزش و آزمون در یادگیری ماشین",
+        "description": "بفهمید چرا عملکرد مدل باید روی داده‌ای سنجیده شود که از آن یاد نگرفته است.",
+        "bodyMarkdown": "## مقدمه\n\nبفهمید چرا عملکرد مدل باید روی داده‌ای سنجیده شود که از آن یاد نگرفته است.\n\n## از مفاهیم پایه\n\nیادگیری نظارت‌شده مدل را با نمونه‌های همراه مقدار هدف برازش می‌دهد. داده آموزش برای یادگیری و داده اعتبارسنجی و تست جدا برای انتخاب مدل و ارزیابی نهایی استفاده می‌شود. نشت داده رخ می‌دهد وقتی اطلاعات غیرقابل دسترس در پیش‌بینی واقعی هنگام ارزیابی به مدل برسد و نتیجه را گمراه‌کننده کند.\n\n## مثال کاربردی\n\nفرض کنید تقاضای پهنای باند فردا را از اندازه‌گیری‌های دیروز پیش‌بینی می‌کنید. داده را زمانی تقسیم کنید، مدل را با گذشته آموزش دهید و در دوره بعد ارزیابی کنید. مدل را با خط مبنای ساده مانند مقدار دیروز مقایسه کنید و اندازه‌گیری آینده را ویژگی ورودی نکنید.\n\n## نمودار مفهومی\n\n```text\nOlder data → Train → Model\nLater data ─────────→ Test\n```\n\n## نتیجه‌گیری\n\nدموی ظاهراً منطقی مدرک تعمیم‌پذیری نیست. پیش از آموزش، تقسیم داده و معیار معنادار تعریف کنید.\n\n## منابع\n\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)"
+      }
+    }
+  },
+  {
+    "slug": "prompt-design-and-verification",
+    "category": "artificial-intelligence",
+    "subcategory": "prompt-engineering",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "local-ai-cpu-lab",
+      "llm-context-and-tokens",
+      "machine-learning-train-test"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Microsoft Learn — Introduction to machine learning",
+        "url": "https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/"
+      },
+      {
+        "title": "Ollama — Quickstart",
+        "url": "https://docs.ollama.com/quickstart"
+      },
+      {
+        "title": "Microsoft Learn — Prompt engineering techniques",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Prompt writing for reliable technical learning",
+        "description": "Design a request with a clear objective, constraints and evidence-verification steps.",
+        "bodyMarkdown": "## Introduction\n\nDesign a request with a clear objective, constraints and evidence-verification steps.\n\n## From the fundamentals\n\nA useful prompt states a task, relevant input, desired output and constraints. The model's text is a proposed answer, not proof it has executed commands or verified facts. For learning, ask for a worked example, assumptions and a separate test case rather than just a final number.\n\n## Practical example\n\nAsk a model to explain the network address of 192.168.10.70/28, show the block-size method and state exceptions to ordinary usable-host rules. Compare the calculated output manually and with a known calculator. Do not paste credentials or customer configurations into unrelated model services.\n\n## Concept diagram\n\n```text\nClear request → model draft → independent checks → accepted answer\n```\n\n## Conclusion\n\nPrefer specific constraints and independent checks to statements that demand confidence. A confident answer can still be wrong.\n\n## Further reading\n\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Microsoft Learn — Prompt engineering techniques](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)"
+      },
+      "fa": {
+        "title": "پرامپت‌نویسی برای یادگیری فنی قابل اعتماد",
+        "description": "درخواست را با هدف، محدودیت و مراحل راستی‌آزمایی شواهد تنظیم کنید.",
+        "bodyMarkdown": "## مقدمه\n\nدرخواست را با هدف، محدودیت و مراحل راستی‌آزمایی شواهد تنظیم کنید.\n\n## از مفاهیم پایه\n\nPrompt مفید کار، ورودی مرتبط، خروجی مطلوب و محدودیت را مشخص می‌کند. متن مدل پاسخ پیشنهادی است نه مدرک اجرای دستور یا راستی‌آزمایی واقعیت. برای یادگیری مثال حل‌شده، فرض‌ها و مورد تست مستقل بخواهید، نه فقط عدد نهایی.\n\n## مثال کاربردی\n\nاز مدل بخواهید آدرس شبکه 192.168.10.70/28 را توضیح دهد، روش اندازه بلوک و استثناهای تعداد میزبان معمول را بگوید. خروجی را دستی و با محاسبه‌گر معتبر مقایسه کنید. اطلاعات ورود یا پیکربندی مشتری را در سرویس نامرتبط مدل قرار ندهید.\n\n## نمودار مفهومی\n\n```text\nClear request → model draft → independent checks → accepted answer\n```\n\n## نتیجه‌گیری\n\nمحدودیت مشخص و بررسی مستقل را جایگزین درخواست قطعیت کنید. پاسخ مطمئن همچنان می‌تواند اشتباه باشد.\n\n## منابع\n\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)\n- [Ollama — Quickstart](https://docs.ollama.com/quickstart)\n- [Microsoft Learn — Prompt engineering techniques](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)"
+      }
+    }
+  },
+  {
+    "slug": "human-approved-content-agents",
+    "category": "artificial-intelligence",
+    "subcategory": "ai-agents",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "local-ai-cpu-lab",
+      "llm-context-and-tokens",
+      "machine-learning-train-test"
+    ],
+    "sourceLinks": [
+      {
+        "title": "NIST — Cybersecurity Framework 2.0",
+        "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+      },
+      {
+        "title": "Microsoft Learn — Introduction to machine learning",
+        "url": "https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/"
+      },
+      {
+        "title": "Microsoft Learn — Human-in-the-loop workflows",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/human-in-the-loop"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Human-approved AI agents for publishing workflows",
+        "description": "Design a multi-stage editorial workflow that separates drafts, verification and publication.",
+        "bodyMarkdown": "## Introduction\n\nDesign a multi-stage editorial workflow that separates drafts, verification and publication.\n\n## From the fundamentals\n\nAn agent workflow can assign tasks such as research, drafting, translation and quality checks to distinct stages. This is a design pattern; it does not demonstrate that any automated reviewer will find every error. For higher-impact actions, restrict permissions and require a human decision supported by source evidence.\n\n## Practical example\n\nFor a technology magazine, give the drafting service permission to create drafts but not publish posts. Include links, extraction dates and claims needing review. A human editor checks accuracy, source rights, language equivalence and whether expert advice requires qualification before scheduling publication.\n\n## Concept diagram\n\n```text\nResearch → Draft → Translate → Check → Human approval → Publish\n                                              └→ Return for revision\n```\n\n## Conclusion\n\nRecord approvals and give automation the minimum access necessary. Treat an unverified claim as a reason to remain in draft.\n\n## Further reading\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)\n- [Microsoft Learn — Human-in-the-loop workflows](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/human-in-the-loop)"
+      },
+      "fa": {
+        "title": "ایجنت هوش مصنوعی برای انتشار با تأیید انسانی",
+        "description": "فرایند چندمرحله‌ای تحریریه طراحی کنید که پیش‌نویس، بررسی و انتشار را جدا کند.",
+        "bodyMarkdown": "## مقدمه\n\nفرایند چندمرحله‌ای تحریریه طراحی کنید که پیش‌نویس، بررسی و انتشار را جدا کند.\n\n## از مفاهیم پایه\n\nفرایند ایجنت می‌تواند پژوهش، نگارش، ترجمه و کنترل کیفیت را به مراحل جدا اختصاص دهد. این یک الگوی طراحی است و ثابت نمی‌کند بازبین خودکار همه خطاها را کشف می‌کند. در اقدامات اثرگذار، مجوزها را محدود و تصمیم انسانی همراه شواهد منابع را الزامی کنید.\n\n## مثال کاربردی\n\nبرای مجله فناوری، مجوز ایجاد Draft را به سرویس نگارش بدهید اما مجوز انتشار نه. لینک‌ها، تاریخ استخراج و ادعاهای نیازمند بررسی را اضافه کنید. ویراستار انسانی دقت، حقوق منبع، هم‌ارزی زبان‌ها و نیاز به توضیح درباره توصیه تخصصی را پیش از زمان‌بندی انتشار بررسی کند.\n\n## نمودار مفهومی\n\n```text\nResearch → Draft → Translate → Check → Human approval → Publish\n                                              └→ Return for revision\n```\n\n## نتیجه‌گیری\n\nتأییدها را ثبت کنید و حداقل دسترسی لازم را به اتوماسیون بدهید. ادعای تأییدنشده دلیل ماندن در پیش‌نویس است.\n\n## منابع\n\n- [NIST — Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)\n- [Microsoft Learn — Introduction to machine learning](https://learn.microsoft.com/en-us/learn/modules/introduction-to-machine-learning/)\n- [Microsoft Learn — Human-in-the-loop workflows](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/human-in-the-loop)"
+      }
+    }
+  },
+  {
+    "slug": "ada-lovelace-notes",
+    "category": "technology-people",
+    "subcategory": "women-in-technology",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "grace-hopper-compilers"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Computer History Museum — Ada Lovelace",
+        "url": "https://www.computerhistory.org/babbage/adalovelace"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Ada Lovelace: what the Analytical Engine notes teach us",
+        "description": "Explore an early computing idea through Ada Lovelace's documented contributions, without exaggerating historical claims.",
+        "bodyMarkdown": "## Introduction\n\nExplore an early computing idea through Ada Lovelace's documented contributions, without exaggerating historical claims.\n\n## From the fundamentals\n\nAda Lovelace translated Luigi Menabrea's article about Charles Babbage's proposed Analytical Engine and published extensive notes in 1843. Her notes discussed how such a machine could manipulate symbols beyond simple numeric calculation and included a detailed computational procedure involving Bernoulli numbers. The proposed engine was not completed in its intended form in her lifetime.\n\n## Practical example\n\nRead the museum description, then write a finite procedure for finding the sum of a short list. Separate input, instructions, storage of intermediate results and output. This modern learning exercise illustrates procedure design; it is not presented as Lovelace's own program.\n\n## Concept diagram\n\n```text\nInput symbols → Instructions → Intermediate state → Output\n```\n\n## Conclusion\n\nHer documented notes provide a starting point for understanding how computation became a general intellectual tool.\n\n## Further reading\n\n- [Computer History Museum — Ada Lovelace](https://www.computerhistory.org/babbage/adalovelace)"
+      },
+      "fa": {
+        "title": "آدا لاولیس؛ یادداشت‌های ماشین تحلیلی به ما چه می‌آموزند؟",
+        "description": "با مشارکت‌های مستند آدا لاولیس، ایده‌ای از دوران اولیه رایانش را بدون اغراق بررسی کنید.",
+        "bodyMarkdown": "## مقدمه\n\nبا مشارکت‌های مستند آدا لاولیس، ایده‌ای از دوران اولیه رایانش را بدون اغراق بررسی کنید.\n\n## از مفاهیم پایه\n\nآدا لاولیس مقاله لوییجی منابره درباره ماشین تحلیلی پیشنهادی چارلز ببیج را ترجمه کرد و در سال ۱۸۴۳ یادداشت‌های مفصلی منتشر کرد. یادداشت‌ها به امکان دستکاری نمادها فراتر از محاسبه عددی ساده و روشی محاسباتی برای اعداد برنولی پرداختند. ماشین پیشنهادی در زمان زندگی او به شکل موردنظر کامل نشد.\n\n## مثال کاربردی\n\nتوضیح موزه را بخوانید و سپس رویه محدود برای جمع یک فهرست کوتاه بنویسید. ورودی، دستورها، ذخیره نتیجه میانی و خروجی را جدا کنید. این تمرین آموزشی مدرن طراحی رویه را نشان می‌دهد و به‌عنوان برنامه خود لاولیس معرفی نمی‌شود.\n\n## نمودار مفهومی\n\n```text\nInput symbols → Instructions → Intermediate state → Output\n```\n\n## نتیجه‌گیری\n\nیادداشت‌های مستند او نقطه آغاز مناسبی برای درک تبدیل محاسبه به ابزار فکری عمومی هستند.\n\n## منابع\n\n- [Computer History Museum — Ada Lovelace](https://www.computerhistory.org/babbage/adalovelace)"
+      }
+    }
+  },
+  {
+    "slug": "grace-hopper-compilers",
+    "category": "technology-people",
+    "subcategory": "women-in-technology",
+    "status": "draft",
+    "publishedAt": null,
+    "updatedAt": null,
+    "relatedSlugs": [
+      "ada-lovelace-notes"
+    ],
+    "sourceLinks": [
+      {
+        "title": "Computer History Museum — Grace Hopper",
+        "url": "https://computerhistory.org/grace-hopper-legacy-society/"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Grace Hopper and the idea of more accessible programming",
+        "description": "Learn how early compiler work helped move programming toward reusable, human-readable instructions.",
+        "bodyMarkdown": "## Introduction\n\nLearn how early compiler work helped move programming toward reusable, human-readable instructions.\n\n## From the fundamentals\n\nGrace Hopper worked with early computers and developed the A-0 system, often described as an early compiler. Her later contributions encouraged more accessible programming languages and reusable program components. The terminology of compilers evolved, so avoid treating historical implementations as identical to today's compiler toolchains.\n\n## Practical example\n\nCompare a readable arithmetic expression with the low-level operations a machine needs to execute it. A modern compiler can translate source code into another representation, sometimes optimizing it. This conceptual example is not intended to reproduce A-0.\n\n## Concept diagram\n\n```text\nHuman-readable code → Translation → Machine-oriented representation\n```\n\n## Conclusion\n\nHopper's legacy highlights the value of abstraction and tool design in making computation accessible to more people.\n\n## Further reading\n\n- [Computer History Museum — Grace Hopper](https://computerhistory.org/grace-hopper-legacy-society/)"
+      },
+      "fa": {
+        "title": "گریس هاپر و ایده برنامه‌نویسی دسترس‌پذیرتر",
+        "description": "بیاموزید کارهای اولیه کامپایلر چگونه برنامه‌نویسی را به دستورهای قابل خواندن و استفاده مجدد نزدیک کرد.",
+        "bodyMarkdown": "## مقدمه\n\nبیاموزید کارهای اولیه کامپایلر چگونه برنامه‌نویسی را به دستورهای قابل خواندن و استفاده مجدد نزدیک کرد.\n\n## از مفاهیم پایه\n\nگریس هاپر با رایانه‌های اولیه کار کرد و سامانه A-0 را توسعه داد که اغلب از آن به‌عنوان کامپایلر اولیه یاد می‌شود. مشارکت‌های بعدی او زبان‌های برنامه‌نویسی دسترس‌پذیرتر و اجزای قابل استفاده مجدد را تشویق کرد. اصطلاحات کامپایلر در طول زمان تغییر کرده‌اند؛ پیاده‌سازی تاریخی را با زنجیره ابزار امروز یکسان ندانید.\n\n## مثال کاربردی\n\nیک عبارت حسابی خوانا را با عملیات سطح پایین لازم برای اجرای آن مقایسه کنید. کامپایلر مدرن می‌تواند کد منبع را به نمایش دیگری ترجمه و گاهی بهینه‌سازی کند. این مثال مفهومی قصد بازسازی A-0 را ندارد.\n\n## نمودار مفهومی\n\n```text\nHuman-readable code → Translation → Machine-oriented representation\n```\n\n## نتیجه‌گیری\n\nمیراث هاپر ارزش انتزاع و طراحی ابزار را در دسترس‌پذیرتر کردن رایانش برای افراد بیشتر نشان می‌دهد.\n\n## منابع\n\n- [Computer History Museum — Grace Hopper](https://computerhistory.org/grace-hopper-legacy-society/)"
+      }
+    }
+  }
+]
