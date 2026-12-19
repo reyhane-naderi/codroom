@@ -1,0 +1,47 @@
+[
+  {"slug":"technology-news","fa":"اخبار فناوری","en":"Technology News","children":[
+    {"slug":"ai-news","fa":"اخبار هوش مصنوعی","en":"AI News"},
+    {"slug":"network-internet-news","fa":"اخبار شبکه و اینترنت","en":"Network & Internet News"},
+    {"slug":"cybersecurity-news","fa":"اخبار امنیت سایبری","en":"Cybersecurity News"},
+    {"slug":"hardware-software-news","fa":"اخبار سخت‌افزار و نرم‌افزار","en":"Hardware & Software News"}]},
+  {"slug":"network-infrastructure","fa":"شبکه و زیرساخت","en":"Network & Infrastructure","children":[
+    {"slug":"networking-basics","fa":"آموزش شبکه از صفر","en":"Networking Basics"},
+    {"slug":"ccna-cisco","fa":"CCNA و Cisco","en":"CCNA & Cisco"},
+    {"slug":"mikrotik","fa":"MikroTik","en":"MikroTik"},
+    {"slug":"linux","fa":"Linux","en":"Linux"},
+    {"slug":"virtualization","fa":"Virtualization","en":"Virtualization"},
+    {"slug":"cloud-computing","fa":"Cloud Computing","en":"Cloud Computing"},
+    {"slug":"data-center","fa":"Data Center","en":"Data Center"},
+    {"slug":"storage","fa":"Storage","en":"Storage"},
+    {"slug":"voip","fa":"VoIP","en":"VoIP"}]},
+  {"slug":"cybersecurity","fa":"امنیت سایبری","en":"Cybersecurity","children":[
+    {"slug":"network-security","fa":"امنیت شبکه","en":"Network Security"},
+    {"slug":"ethical-hacking","fa":"هک اخلاقی","en":"Ethical Hacking"},
+    {"slug":"authorized-penetration-testing","fa":"تست نفوذ مجاز","en":"Authorized Penetration Testing"},
+    {"slug":"web-security","fa":"امنیت وب","en":"Web Security"},
+    {"slug":"vulnerabilities","fa":"آسیب‌پذیری‌ها","en":"Vulnerabilities"},
+    {"slug":"information-security","fa":"امنیت اطلاعات","en":"Information Security"},
+    {"slug":"defensive-tools","fa":"ابزارهای دفاعی و آزمایشگاهی","en":"Defensive & Lab Tools"}]},
+  {"slug":"artificial-intelligence","fa":"هوش مصنوعی","en":"Artificial Intelligence","children":[
+    {"slug":"llm","fa":"مدل‌های زبانی LLM","en":"Large Language Models"},
+    {"slug":"ai-agents","fa":"AI Agents","en":"AI Agents"},
+    {"slug":"local-ai","fa":"Local AI","en":"Local AI"},
+    {"slug":"machine-learning","fa":"Machine Learning","en":"Machine Learning"},
+    {"slug":"prompt-engineering","fa":"Prompt Engineering","en":"Prompt Engineering"},
+    {"slug":"ai-tools","fa":"ابزارهای هوش مصنوعی","en":"AI Tools"},
+    {"slug":"automation","fa":"اتوماسیون","en":"Automation"}]},
+  {"slug":"programming-development","fa":"برنامه‌نویسی و توسعه","en":"Programming & Development","children":[
+    {"slug":"python","fa":"Python","en":"Python"},
+    {"slug":"javascript","fa":"JavaScript","en":"JavaScript"},
+    {"slug":"react","fa":"React","en":"React"},
+    {"slug":"wordpress","fa":"WordPress","en":"WordPress"},
+    {"slug":"git-github","fa":"Git و GitHub","en":"Git & GitHub"},
+    {"slug":"api","fa":"API","en":"API"},
+    {"slug":"devops","fa":"DevOps","en":"DevOps"}]},
+  {"slug":"technology-people","fa":"چهره‌های فناوری","en":"Technology People","children":[
+    {"slug":"scientists","fa":"دانشمندان","en":"Scientists"},
+    {"slug":"engineers","fa":"مهندسان","en":"Engineers"},
+    {"slug":"entrepreneurs","fa":"کارآفرینان","en":"Entrepreneurs"},
+    {"slug":"women-in-technology","fa":"زنان تأثیرگذار در فناوری","en":"Women in Technology"},
+    {"slug":"technology-history","fa":"تاریخچه اختراعات و فناوری","en":"Technology & Invention History"}]}
+]

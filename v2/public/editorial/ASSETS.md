@@ -1,0 +1,2 @@
+# Editorial illustrations
+The six WebP files are optimized derivatives of the owner's generated images in the existing ChatGPT Library, retrieved with permission for this project. They are illustrative, not documentary images of a real company, product, employee, event or recording. No external image URL is hotlinked. Review before publishing and replace with relevant licensed images in WordPress when appropriate.
