@@ -4,6 +4,7 @@ import drafts from '../../content/wordpress-drafts.json';
 import {extraContent} from '../../lib/extra-content';
 import taxonomy from '../../wordpress/codroom-core/categories.json';
 import './desk.css';
+import {Dashboard,Editor} from './studio';
 const base=[...drafts,...extraContent].map((x,i)=>({...x,kind:'article',cover:'/cover-'+x.slug.slice(0,-3)+'.webp',featured:[0,12,23].includes(Math.floor(i/2)),recommended:[1,15,28].includes(Math.floor(i/2)),state:'published'}));
 const cats=taxonomy.flatMap(x=>[x,...x.children]);
 const types={article:'مقاله',podcast:'پادکست',category:'دسته‌بندی',about:'درباره من'};
@@ -17,7 +18,7 @@ export default function Desk({url,apiKey}){
   if(!res.ok)throw Error(res.status===429?'کمی صبر کنید و دوباره وارد شوید.':'درخواست انجام نشد. اطلاعات ورود، مجوز یا اتصال را بررسی کنید.');
   return res.status===204?null:res.json();
  }
- async function run(fn){wait(true);note('در حال انجام…');try{await fn()}catch(e){note(e.message)}finally{wait(false)}}
+ async function run(fn){wait(true);note('در حال انجام…');try{await fn();note(x=>x==='در حال انجام…'?'':x)}catch(e){note(e.message)}finally{wait(false)}}
  async function login(e){
   e.preventDefault();const body=JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)));
   await run(async()=>{
@@ -44,6 +45,7 @@ export default function Desk({url,apiKey}){
    const key=kind==='about'?'profile':item.key||item.slug?.slice(0,-3);
    if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key||''))throw Error('نامک انگلیسی، بدون فاصله وارد کنید.');
    const slug=item.slug||(kind==='category'?'category-':kind==='about'?'about-':'')+key+'-'+lang;
+   if(slug==='studio-settings-'+lang)throw Error('نامک رزرو شده است.');
    const old=all.find(x=>x.slug===slug);
    if(old&&(!item.slug||old.kind!==kind))throw Error('این نامک قبلاً ثبت شده است. مورد موجود را از فهرست باز کنید.');
    if(!item.title.trim()||kind!=='category'&&!item.html.trim())throw Error('عنوان و متن را وارد کنید.');
@@ -60,8 +62,11 @@ export default function Desk({url,apiKey}){
  return <main className="crdesk" dir="rtl"><header><b dir="ltr">codroom<span>.</span> / Studio</b>{token&&<button onClick={()=>run(async()=>{try{await api('/auth/v1/logout',{method:'POST'})}finally{location.reload()}})}>خروج</button>}</header>
  <p role="status">{msg}</p>
  {!token?<form onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><button disabled={busy}>ورود</button></form>:
- <div className="deskgrid"><aside><button disabled={busy} onClick={()=>set(blank)}>＋ محتوای تازه</button><input placeholder="جستجو در محتوا" value={q} onChange={e=>search(e.target.value)}/>
- {all.filter(x=>(x.title+' '+x.slug).toLowerCase().includes(q.toLowerCase())).map(x=><button disabled={busy} key={x.slug} onClick={()=>{set(x.hidden?{...(base.find(b=>b.slug===x.slug)||x),state:'removed'}:x);note('');window.scrollTo(0,0)}}>{x.title}<small>{types[x.kind]} · {x.locale} · {x.hidden?'بایگانی':x.state==='draft'?'پیش‌نویس':'منتشر شده'}</small></button>)}</aside>
+ <><Dashboard {...{api,all,url,run,patch,item}} saveConfig={conf=>run(async()=>{
+ const [saved]=await api('/rest/v1/codroom_entries',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({slug:conf.slug,state:'published',data:conf,changed:new Date().toISOString()})});
+ setRows(old=>[saved,...old.filter(x=>x.slug!==conf.slug)]);note('تنظیمات ذخیره شد.');
+ })}/><div className="deskgrid"><aside><button disabled={busy} onClick={()=>set(blank)}>＋ محتوای تازه</button><input placeholder="جستجو در محتوا" value={q} onChange={e=>search(e.target.value)}/>
+ {all.filter(x=>x.kind!=='settings'&&(x.title+' '+x.slug).toLowerCase().includes(q.toLowerCase())).map(x=><button disabled={busy} key={x.slug} onClick={()=>{set(x.hidden?{...(base.find(b=>b.slug===x.slug)||x),state:'removed'}:x);note('');window.scrollTo(0,0)}}>{x.title}<small>{types[x.kind]} · {x.locale} · {x.hidden?'بایگانی':x.state==='draft'?'پیش‌نویس':'منتشر شده'}</small></button>)}</aside>
  <fieldset disabled={busy}><h2>{item.slug?'ویرایش':'افزودن'} {types[kind]}</h2>
  <select aria-label="نوع" disabled={!!item.slug} value={kind} onChange={e=>set({...blank,kind:e.target.value,locale:lang})}>{Object.entries(types).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
  <select aria-label="زبان" disabled={!!item.slug} value={lang} onChange={e=>patch({locale:e.target.value,category:''})}><option value="fa">فارسی</option><option value="en">English</option></select>
@@ -69,8 +74,14 @@ export default function Desk({url,apiKey}){
  <label>عنوان<input dir="auto" value={item.title} onChange={e=>patch({title:e.target.value})}/></label>
  {kind==='article'&&<label>دسته<select value={item.category||''} onChange={e=>patch({category:e.target.value})}><option value="">انتخاب کنید</option>{[...new Map([...cats.map(c=>[c.slug,c[lang]]),...all.filter(x=>x.kind==='category'&&x.locale===lang&&x.state==='published').map(c=>[c.key,c.title])]).entries()].map(([k,n])=><option key={k} value={k+'-'+lang}>{n}</option>)}</select></label>}
  {story&&<label>خلاصه و توضیح سئو<input dir="auto" value={item.description} onChange={e=>patch({description:e.target.value})}/></label>}
- {kind!=='category'&&<label>متن (ساده یا HTML)<textarea dir="auto" rows="12" value={item.html} onChange={e=>patch({html:e.target.value})}/></label>}
+ {kind!=='category'&&<Editor key={item.slug||kind+lang} {...{item,patch}}/>}
+  {story&&<details><summary>تنظیمات سئو و پیش‌نمایش جستجو</summary>
+ <label>عنوان سئو<input value={item.seo||''} onChange={e=>patch({seo:e.target.value})}/></label>
+ <label>توضیح مستقل سئو<textarea value={item.meta||''} onChange={e=>patch({meta:e.target.value})}/></label>
+ <label>متن جایگزین تصویر<input value={item.alt||''} onChange={e=>patch({alt:e.target.value})}/></label>
+ <label><input type="checkbox" checked={!!item.noindex} onChange={e=>patch({noindex:e.target.checked})}/>در موتورهای جستجو نمایه نشود</label>
+ <h3>{item.seo||item.title} | Codroom</h3><small>{item.meta||item.description}</small></details>}
  {story&&<><small>فایل‌های آپلودشده عمومی هستند. حداکثر ۵۰ مگابایت</small><label>تصویر جلد<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>upload(e.target.files[0],false)}/></label>{item.cover&&<img width="160" src={item.cover} alt="کاور"/>}</>}
  {kind==='podcast'&&<label>صدا<input type="file" accept="audio/mpeg,audio/mp4" onChange={e=>upload(e.target.files[0],true)}/>{item.audio_url&&<audio controls src={item.audio_url}/>}</label>}
- <footer><button onClick={()=>save('published')}>انتشار</button>{(!item.slug||item.state==='draft')&&<button onClick={()=>save('draft')}>پیش‌نویس</button>}{item.slug&&item.state==='published'&&<button onClick={()=>save('removed')}>برداشتن از سایت</button>}</footer></fieldset></div>}</main>
+ <footer><button onClick={()=>save('published')}>انتشار</button>{(!item.slug||item.state==='draft')&&<button onClick={()=>save('draft')}>پیش‌نویس</button>}{item.slug&&item.state==='published'&&<button onClick={()=>save('removed')}>برداشتن از سایت</button>}</footer></fieldset></div></>}</main>
 }
