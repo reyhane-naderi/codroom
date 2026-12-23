@@ -14,8 +14,7 @@ export default function Desk({url,apiKey}){
  const patch=x=>set(old=>({...old,...x}));
  // The session stays in memory. All privileged reads and writes also require database policies.
  async function api(path,opts={},jwt=token){
-  const res=await fetch(url+path,{...opts,headers:{apikey:apiKey,...(jwt?{Authorization:'Bearer '+jwt}:{}),'Content-Type':'application/json',...opts.headers},cache:'no-store'});
-  if(!res.ok)throw Error(res.status===429?'کمی صبر کنید و دوباره وارد شوید.':'درخواست انجام نشد. اطلاعات ورود، مجوز یا اتصال را بررسی کنید.');
+  const res=await fetch(url+path,{...opts,headers:{apikey:apiKey,...(jwt?{Authorization:'Bearer '+jwt}:{}),'Content-Type':'application/json',...opts.headers},cache:'no-store'});  if(!res.ok)throw Error(res.status===400||res.status===401?'ایمیل یا رمز عبور درست نیست، یا نشست ورود منقضی شده است.':res.status===403?'ورود انجام شد، اما این حساب مجوز مدیریت Codroom را ندارد.':res.status===429?'تلاش‌های ورود بیش از حد بوده است؛ چند دقیقه بعد دوباره امتحان کنید.':'ارتباط با سرویس مدیریت برقرار نشد ('+res.status+').');
   return res.status===204?null:res.json();
  }
  async function run(fn){wait(true);note('در حال انجام…');try{await fn();note(x=>x==='در حال انجام…'?'':x)}catch(e){note(e.message)}finally{wait(false)}}
