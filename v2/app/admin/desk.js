@@ -1,5 +1,4 @@
-'use client';
-import {useState} from 'react';
+'use client';import {useEffect,useState} from 'react';
 import drafts from '../../content/wordpress-drafts.json';
 import {extraContent} from '../../lib/extra-content';
 import taxonomy from '../../wordpress/codroom-core/categories.json';
@@ -7,8 +6,8 @@ import './desk.css';
 import {Dashboard,Editor} from './studio';
 const base=[...drafts,...extraContent].map((x,i)=>({...x,kind:'article',cover:'/cover-'+x.slug.slice(0,-3)+'.webp',featured:[0,12,23].includes(Math.floor(i/2)),recommended:[1,15,28].includes(Math.floor(i/2)),state:'published'}));
 const cats=taxonomy.flatMap(x=>[x,...x.children]);
-const types={article:'مقاله',podcast:'پادکست',category:'دسته‌بندی',about:'درباره من'};
-const blank={kind:'article',locale:'fa',key:'',title:'',description:'',html:''};
+const types={article:'مقاله',podcast:'پادکست',category:'دسته‌بندی',about:'درباره من'};const blank={kind:'article',locale:'fa',key:'',title:'',description:'',html:''};
+const sessionKey='codroom-studio-session';
 export default function Desk({url,apiKey}){
  const [token,auth]=useState(''),[rows,setRows]=useState([]),[item,set]=useState(blank),[msg,note]=useState(''),[busy,wait]=useState(false),[q,search]=useState('');
  const patch=x=>set(old=>({...old,...x}));
@@ -16,15 +15,24 @@ export default function Desk({url,apiKey}){
  async function api(path,opts={},jwt=token){
   const res=await fetch(url+path,{...opts,headers:{apikey:apiKey,...(jwt?{Authorization:'Bearer '+jwt}:{}),'Content-Type':'application/json',...opts.headers},cache:'no-store'});  if(!res.ok)throw Error(res.status===400||res.status===401?'ایمیل یا رمز عبور درست نیست، یا نشست ورود منقضی شده است.':res.status===403?'ورود انجام شد، اما این حساب مجوز مدیریت Codroom را ندارد.':res.status===429?'تلاش‌های ورود بیش از حد بوده است؛ چند دقیقه بعد دوباره امتحان کنید.':'ارتباط با سرویس مدیریت برقرار نشد ('+res.status+').');
   return res.status===204?null:res.json();
+ } async function run(fn){wait(true);note('در حال انجام…');try{await fn();note(x=>x==='در حال انجام…'?'':x)}catch(e){note(e.message)}finally{wait(false)}}
+ async function openSession(r,persist=true){
+  const t=r.access_token;
+  if(!await api('/rest/v1/rpc/codroom_owner',{method:'POST',body:'{}'},t))throw Error('این حساب مدیر نیست.');
+  setRows(await api('/rest/v1/codroom_entries?order=changed.desc',{},t));auth(t);note('');
+  if(persist&&r.refresh_token)localStorage.setItem(sessionKey,JSON.stringify({refresh_token:r.refresh_token}));
  }
- async function run(fn){wait(true);note('در حال انجام…');try{await fn();note(x=>x==='در حال انجام…'?'':x)}catch(e){note(e.message)}finally{wait(false)}}
- async function login(e){
-  e.preventDefault();const body=JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)));
+ useEffect(()=>{
+  const saved=localStorage.getItem(sessionKey);if(!saved)return;
+  run(async()=>{try{
+   const {refresh_token}=JSON.parse(saved);
+   const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token})},'');
+   await openSession(r,true);
+  }catch(e){localStorage.removeItem(sessionKey);throw Error('نشست ذخیره‌شده منقضی شده است؛ یک‌بار دوباره وارد شوید.')}});
+ },[]);
+ async function login(e){  e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget));const remember=values.remember==='on';delete values.remember;const body=JSON.stringify(values);
   await run(async()=>{
-   const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body});
-   const t=r.access_token;
-   if(!await api('/rest/v1/rpc/codroom_owner',{method:'POST',body:'{}'},t))throw Error('این حساب مدیر نیست.');
-   setRows(await api('/rest/v1/codroom_entries?order=changed.desc',{},t));auth(t);note('');
+   const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body});   await openSession(r,remember);
   });
  }
  const all=[...rows.map(r=>({...r.data,slug:r.slug,state:r.state})),...base.filter(b=>!rows.some(r=>r.slug===b.slug))];
@@ -58,9 +66,9 @@ export default function Desk({url,apiKey}){
    setRows([saved,...rows.filter(x=>x.slug!==slug)]);set(blank);note('ذخیره شد.');
   });
  }
- return <main className="crdesk" dir="rtl"><header><b dir="ltr">codroom<span>.</span> / Studio</b>{token&&<button onClick={()=>run(async()=>{try{await api('/auth/v1/logout',{method:'POST'})}finally{location.reload()}})}>خروج</button>}</header>
+ return <main className="crdesk" dir="rtl"><header><b dir="ltr">codroom<span>.</span> / Studio</b>{token&&<button onClick={()=>run(async()=>{try{await api('/auth/v1/logout',{method:'POST'})}finally{localStorage.removeItem(sessionKey);location.reload()}})}>خروج</button>}</header>
  <p role="status">{msg}</p>
- {!token?<form onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><button disabled={busy}>ورود</button></form>:
+ {!token?<form onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><label><input name="remember" type="checkbox" defaultChecked/>مرا در این مرورگر به خاطر بسپار</label><button disabled={busy}>ورود</button></form>:
  <><Dashboard {...{api,all,url,run,patch,item}} saveConfig={conf=>run(async()=>{
  const [saved]=await api('/rest/v1/codroom_entries',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({slug:conf.slug,state:'published',data:conf,changed:new Date().toISOString()})});
  setRows(old=>[saved,...old.filter(x=>x.slug!==conf.slug)]);note('تنظیمات ذخیره شد.');
