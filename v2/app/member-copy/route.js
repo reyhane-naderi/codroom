@@ -9,7 +9,7 @@ const headers = {
   'Content-Type': 'text/html; charset=utf-8',
   'X-Robots-Tag': 'noindex, nofollow',
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
+  'Referrer-Policy': 'same-origin',
   'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 };
 function page(fa, body, status=200) {
@@ -18,7 +18,7 @@ function page(fa, body, status=200) {
   return new NextResponse(html,{status,headers});
 }
 function login(fa, status=200) {
-  const title=fa?'ورود اعضا برای دانلود':'Member sign-in';
+  const title=fa?'ورود به بخش دانلود اعضا':'Member sign-in';
   const info=fa?'با حساب تأییدشدهٔ کدروم وارد شوید. عضویت فعلاً با دعوت است.':'Use a verified Codroom account. Membership is by invitation.';
   const error=status===401?(fa?'ورود تأیید نشد.':'Sign-in required.') : '';
   return page(fa, `<h1>${title}</h1><p>${error} ${info}</p><form method="post">
