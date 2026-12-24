@@ -19,7 +19,9 @@ export default function Desk({url,apiKey}){
   event.preventDefault();
   const email=event.currentTarget.elements.email.value.trim();
   await run(async()=>{
-   await api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})},'');
+   // Pin recovery to the approved Studio URL even when the browser sends only the site origin.
+   const redirect=encodeURIComponent('https://codroom.com/admin');
+   await api('/auth/v1/recover?redirect_to='+redirect,{method:'POST',body:JSON.stringify({email})},'');
    note('اگر حساب موجود باشد، لینک بازیابی به ایمیل شما ارسال می‌شود. آخرین لینک را باز کنید.');
   });
  }
@@ -122,7 +124,7 @@ export default function Desk({url,apiKey}){
  </form>:forgot?<form key="forgot" onSubmit={requestReset}>
   <h1>بازیابی رمز عبور</h1>
   <label>ایمیل مدیر<input type="email" name="email" dir="ltr" autoComplete="username" required/></label>
-  <button disabled={busy}>ارسال لینک بازیابی</button>
+  <button disabled={busy}>ارسال لینک بازیابی پنل</button>
   <button type="button" disabled={busy} onClick={()=>{setForgot(false);note('')}}>بازگشت به ورود</button>
  </form>:!token?<form key="login" onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><label><input name="remember" type="checkbox" defaultChecked/>مرا در این مرورگر به خاطر بسپار</label><button disabled={busy}>ورود</button><button type="button" disabled={busy} onClick={()=>{setForgot(true);note('')}}>رمز عبور را فراموش کرده‌ام</button></form>:
  <><Dashboard {...{api,all,url,run,patch,item}} saveConfig={conf=>run(async()=>{
