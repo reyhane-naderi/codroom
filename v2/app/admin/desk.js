@@ -1,4 +1,4 @@
-'use client';import {useEffect,useState} from 'react';
+'use client';import {useEffect,useState,useRef} from 'react';
 import drafts from '../../content/wordpress-drafts.json';
 import {extraContent} from '../../lib/extra-content';
 import taxonomy from '../../wordpress/codroom-core/categories.json';
@@ -11,7 +11,36 @@ const sessionKey='codroom-studio-session';
 export default function Desk({url,apiKey}){
  const [token,auth]=useState(''),[rows,setRows]=useState([]),[item,set]=useState(blank),[msg,note]=useState(''),[busy,wait]=useState(false),[q,search]=useState('');
  const patch=x=>set(old=>({...old,...x}));
- // The session stays in memory. All privileged reads and writes also require database policies.
+ // Keep recovery credentials in memory only, separate from editor sessions.
+ const [recovery,setRecovery]=useState('');
+ const [forgot,setForgot]=useState(false);
+ const started=useRef(false);
+ async function requestReset(event){
+  event.preventDefault();
+  const email=event.currentTarget.elements.email.value.trim();
+  await run(async()=>{
+   await api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})},'');
+   note('اگر حساب موجود باشد، لینک بازیابی به ایمیل شما ارسال می‌شود. آخرین لینک را باز کنید.');
+  });
+ }
+ async function changePassword(event){
+  event.preventDefault();
+  const fields=event.currentTarget.elements;
+  const password=fields.password.value;
+  if(password!==fields.confirmation.value)return note('دو رمز یکسان نیستند.');
+  await run(async()=>{
+   // Check the existing owner policy before updating this account.
+   const owner=await api('/rest/v1/rpc/codroom_owner',{method:'POST',body:'{}'},recovery);
+   if(!owner)throw Error('این حساب مدیر نیست.');
+   const response=await fetch(url+'/auth/v1/user',{
+    method:'PUT',headers:{apikey:apiKey,Authorization:'Bearer '+recovery,'Content-Type':'application/json'},
+    body:JSON.stringify({password})
+   });
+   if(!response.ok)throw Error(response.status===422?'یک رمز متفاوت و قوی‌تر انتخاب کنید.':'تغییر رمز انجام نشد. لینک تازه بگیرید.');
+   setRecovery('');
+   note('رمز تغییر کرد. با رمز جدید وارد شوید.');
+  });
+ }
  async function api(path,opts={},jwt=token){
   const res=await fetch(url+path,{...opts,headers:{apikey:apiKey,...(jwt?{Authorization:'Bearer '+jwt}:{}),'Content-Type':'application/json',...opts.headers},cache:'no-store'});  if(!res.ok)throw Error(res.status===400||res.status===401?'ایمیل یا رمز عبور درست نیست، یا نشست ورود منقضی شده است.':res.status===403?'ورود انجام شد، اما این حساب مجوز مدیریت Codroom را ندارد.':res.status===429?'تلاش‌های ورود بیش از حد بوده است؛ چند دقیقه بعد دوباره امتحان کنید.':'ارتباط با سرویس مدیریت برقرار نشد ('+res.status+').');
   return res.status===204?null:res.json();
@@ -23,6 +52,22 @@ export default function Desk({url,apiKey}){
   if(persist&&r.refresh_token)localStorage.setItem(sessionKey,JSON.stringify({refresh_token:r.refresh_token}));
  }
  useEffect(()=>{
+  if(started.current)return;
+  started.current=true;
+  // Consume the Supabase recovery fragment before restoring a previous session.
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(params.get('type')==='recovery'||params.has('error')){
+   history.replaceState(history.state,'',location.pathname);
+   const access=params.get('access_token');
+   if(access&&params.get('type')==='recovery'){
+    setRecovery(access);
+    localStorage.removeItem(sessionKey);
+   }else{
+    setForgot(true);
+    note('لینک معتبر نیست یا منقضی شده است. لینک تازه بگیرید.');
+   }
+   return;
+  }
   const saved=localStorage.getItem(sessionKey);if(!saved)return;
   run(async()=>{try{
    const {refresh_token}=JSON.parse(saved);
@@ -68,7 +113,18 @@ export default function Desk({url,apiKey}){
  }
  return <main className="crdesk" dir="rtl"><header><b dir="ltr">codroom<span>.</span> / Studio</b>{token&&<button onClick={()=>run(async()=>{try{await api('/auth/v1/logout',{method:'POST'})}finally{localStorage.removeItem(sessionKey);location.reload()}})}>خروج</button>}</header>
  <p role="status">{msg}</p>
- {!token?<form onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><label><input name="remember" type="checkbox" defaultChecked/>مرا در این مرورگر به خاطر بسپار</label><button disabled={busy}>ورود</button></form>:
+ {recovery?<form key="reset" onSubmit={changePassword}>
+  <h1>تعیین رمز جدید</h1>
+  <label>رمز جدید، حداقل ۱۲ نویسه<input type="password" name="password" minLength={12} autoComplete="new-password" dir="ltr" required/></label>
+  <label>تکرار رمز جدید<input type="password" name="confirmation" autoComplete="new-password" dir="ltr" required/></label>
+  <button disabled={busy}>ذخیره رمز جدید</button>
+  <button type="button" disabled={busy} onClick={()=>{setRecovery('');setForgot(true);note('')}}>دریافت لینک تازه</button>
+ </form>:forgot?<form key="forgot" onSubmit={requestReset}>
+  <h1>بازیابی رمز عبور</h1>
+  <label>ایمیل مدیر<input type="email" name="email" dir="ltr" autoComplete="username" required/></label>
+  <button disabled={busy}>ارسال لینک بازیابی</button>
+  <button type="button" disabled={busy} onClick={()=>{setForgot(false);note('')}}>بازگشت به ورود</button>
+ </form>:!token?<form key="login" onSubmit={login}><h1>ورود به تحریریه</h1><label>ایمیل مدیر<input name="email" type="email" dir="ltr" autoComplete="username" required/></label><label>رمز عبور<input name="password" dir="ltr" type="password" autoComplete="current-password" required/></label><label><input name="remember" type="checkbox" defaultChecked/>مرا در این مرورگر به خاطر بسپار</label><button disabled={busy}>ورود</button><button type="button" disabled={busy} onClick={()=>{setForgot(true);note('')}}>رمز عبور را فراموش کرده‌ام</button></form>:
  <><Dashboard {...{api,all,url,run,patch,item}} saveConfig={conf=>run(async()=>{
  const [saved]=await api('/rest/v1/codroom_entries',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({slug:conf.slug,state:'published',data:conf,changed:new Date().toISOString()})});
  setRows(old=>[saved,...old.filter(x=>x.slug!==conf.slug)]);note('تنظیمات ذخیره شد.');
